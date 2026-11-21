@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
       <section className="pt-12 pb-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Privacy Policy</h1>
-          <p className="text-gray-600 mb-8">Last updated: 16 November 2026</p>
+          <p className="text-gray-600 mb-8">Last updated: 21 November 2026</p>
 
           <div className="prose prose-lg max-w-none space-y-8 text-gray-700">
             <section>
@@ -157,20 +157,39 @@ export default function PrivacyPolicyPage() {
               <List>
                 <li>Events from the chosen calendars appear on the clinic&apos;s MolarPlus calendar as read-only busy time, so staff do not double-book a doctor. MolarPlus never changes or deletes these events.</li>
                 <li>The clinic&apos;s MolarPlus appointments are written to the MolarPlus calendar and kept up to date when they are booked, moved or cancelled. Patient phone numbers and clinical notes are never sent to Google, and the clinic chooses whether event titles show the patient&apos;s name, their initials, or only the word &quot;Appointment&quot;.</li>
-                <li>Google data is used only to provide these features to the clinic that connected it. It is not used for advertising, not sold, not used to train AI or machine learning models, and not read by people at MolarPlus except with the clinic&apos;s permission for support, for security, or where the law requires it.</li>
+                <li>Google data, whether raw or aggregated and anonymized, is used only to provide and improve these calendar features for the clinic that connected it. It is not used for advertising, credit or lending decisions, or any other purpose, and it is not sold.</li>
+                <li>Google data is not used to develop, improve or train AI or machine learning models, and it is not sent to any AI or machine learning service.</li>
+                <li>People at MolarPlus do not read Google data, except with the clinic&apos;s permission for support, for security, or where the law requires it.</li>
               </List>
 
-              <H3>How we store and protect it</H3>
+              <H3>Who we share it with</H3>
               <p>
-                Access tokens are encrypted at rest. Event details are stored only to draw them on the clinic&apos;s
-                calendar and are visible only to that clinic&apos;s staff.
+                Google data, raw or aggregated and anonymized, is not shared with, transferred to or sold to anyone,
+                including advertisers and data brokers. The only exceptions are Amazon Web Services, which hosts our
+                servers and database and holds the data only to run the Service for us, and disclosure where the law
+                requires it. Appointments the clinic chooses to sync are sent to the clinic&apos;s own Google account.
               </p>
+
+              <H3>How we store and protect it</H3>
+              <List>
+                <li>Google data travels only over encrypted connections (HTTPS).</li>
+                <li>Google access and refresh tokens are encrypted at rest with a separate key and are never shown in the app or returned by our API.</li>
+                <li>Only the clinic owner can connect, change or disconnect Google Calendar. Event details are visible only to that clinic&apos;s staff, inside their signed-in account.</li>
+                <li>Access to our production systems is limited to the people who need it to run the Service.</li>
+              </List>
 
               <H3>Keeping and deleting it</H3>
               <p>
+                While Google Calendar is connected, we keep only the events needed to draw the clinic&apos;s calendar:
+                those from 30 days in the past to 180 days ahead. Older events drop out as the calendar moves forward.
+              </p>
+              <p>
                 When the clinic disconnects Google Calendar, we revoke our access with Google and delete the stored
-                Google events and tokens. The owner can also choose to remove the MolarPlus calendar from the Google
-                account at the same time. Access can also be removed from the Google account at any time at{' '}
+                Google events, calendar list and tokens straight away. If the clinic&apos;s MolarPlus account is closed,
+                its Google data is deleted along with its other records, as section 8 describes. Backup copies expire
+                on our rolling backup cycle, normally within 7 days. The owner
+                can also choose to remove the MolarPlus calendar from the Google account when disconnecting. Access can
+                also be removed from the Google account at any time at{' '}
                 <a href="https://myaccount.google.com/permissions" className="text-blue-600 hover:text-blue-700">
                   myaccount.google.com/permissions
                 </a>
