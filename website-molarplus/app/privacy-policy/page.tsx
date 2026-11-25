@@ -5,7 +5,7 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Privacy Policy - MolarPlus Dental Clinic Management Software',
   description:
-    'MolarPlus Privacy Policy. What we collect, how we use and protect it, who we share it with, how Google Calendar data is handled, and your rights.',
+    'MolarPlus Privacy Policy. What we collect, how we use and protect it, who we share it with, how Google Calendar and Meta lead ads data are handled, and your rights.',
   keywords: 'MolarPlus privacy policy, dental software privacy, clinic management data protection, DPDP',
   alternates: { canonical: `${SITE_URL}/privacy-policy` },
   openGraph: {
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
       <section className="pt-12 pb-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Privacy Policy</h1>
-          <p className="text-gray-600 mb-8">Last updated: 21 November 2026</p>
+          <p className="text-gray-600 mb-8">Last updated: 25 November 2026</p>
 
           <div className="prose prose-lg max-w-none space-y-8 text-gray-700">
             <section>
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong>Data from connected services:</strong> only when the clinic chooses to connect one, such as
-                  Google Calendar (see section 6).
+                  Google Calendar (see section 6) or the clinic&apos;s Facebook Page for ad leads (see section 7).
                 </li>
               </List>
             </section>
@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
                 <li><strong>WhatsApp, SMS and email delivery:</strong> MSG91 and Zoho ZeptoMail</li>
                 <li><strong>Payments:</strong> Cashfree Payments (India) and Dodo Payments (outside India)</li>
                 <li><strong>Notifications and analytics:</strong> Google Firebase, PostHog and Sentry</li>
-                <li><strong>Services a clinic chooses to connect:</strong> for example Google Calendar or the clinic&apos;s own WhatsApp number</li>
+                <li><strong>Services a clinic chooses to connect:</strong> for example Google Calendar, Meta (Facebook and Instagram lead ads) or the clinic&apos;s own WhatsApp number</li>
               </List>
               <p className="mt-4">
                 We may also disclose information when required by law or a valid legal request, or to protect the
@@ -186,7 +186,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 When the clinic disconnects Google Calendar, we revoke our access with Google and delete the stored
                 Google events, calendar list and tokens straight away. If the clinic&apos;s MolarPlus account is closed,
-                its Google data is deleted along with its other records, as section 8 describes. Backup copies expire
+                its Google data is deleted along with its other records, as section 9 describes. Backup copies expire
                 on our rolling backup cycle, normally within 7 days. The owner
                 can also choose to remove the MolarPlus calendar from the Google account when disconnecting. Access can
                 also be removed from the Google account at any time at{' '}
@@ -211,7 +211,73 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>7. How we protect information</H2>
+              <H2>7. Meta user data (Facebook and Instagram lead ads)</H2>
+              <p>
+                A clinic owner can connect the clinic&apos;s Facebook Page to MolarPlus from Control Center &gt;
+                Integrations &gt; CRM &amp; Leads &gt; Meta Ads, so that people who fill in the clinic&apos;s lead forms
+                on Facebook or Instagram reach the clinic&apos;s Leads list in MolarPlus. Nothing is accessed unless the
+                owner connects it, and the owner can disconnect at any time.
+              </p>
+
+              <H3>What we access</H3>
+              <List>
+                <li>
+                  <strong>The name and id of the Facebook account that connects</strong>, and the list of Pages it
+                  manages (pages_show_list, business_management), so the owner can choose the clinic&apos;s Page.
+                </li>
+                <li>
+                  <strong>The chosen Page&apos;s lead forms and the leads submitted to them</strong> (leads_retrieval,
+                  pages_manage_metadata, pages_read_engagement): the answers the person typed into the form, such as
+                  their name, phone number, email and the treatment they asked about, with the time they submitted it
+                  and the name of the form, ad and campaign it came from.
+                </li>
+                <li>
+                  <strong>Daily spend per campaign</strong> for the ad account the owner chooses (ads_read), only if the
+                  owner chooses one, so MolarPlus can show the clinic its cost per lead and per new patient.
+                </li>
+              </List>
+
+              <H3>How we use it</H3>
+              <List>
+                <li>Each lead is added to the clinic&apos;s Leads list so its staff can call or message the person and book an appointment. The clinic decides which forms are brought in.</li>
+                <li>Spend figures are used only to show the clinic its own advertising results.</li>
+                <li>Meta data, whether raw or aggregated and anonymized, is used only to provide these features to the clinic that connected it. It is not used for our own advertising, not sold, and not used to develop, improve or train AI or machine learning models.</li>
+                <li>People at MolarPlus do not read Meta data, except with the clinic&apos;s permission for support, for security, or where the law requires it.</li>
+              </List>
+
+              <H3>Who we share it with</H3>
+              <p>
+                Meta data is not shared with, transferred to or sold to anyone, including advertisers and data brokers.
+                The only exceptions are Amazon Web Services, which hosts our servers and database and holds the data
+                only to run the Service for us, the messaging providers in section 5 when the clinic chooses to message
+                a lead, and disclosure where the law requires it.
+              </p>
+
+              <H3>How we store and protect it</H3>
+              <List>
+                <li>Meta data travels only over encrypted connections (HTTPS), and every notice Meta sends us is checked against Meta&apos;s signature before it is accepted.</li>
+                <li>Facebook access tokens are encrypted at rest with a separate key and are never shown in the app or returned by our API.</li>
+                <li>Only the clinic owner can connect, change or disconnect Meta Ads. Leads are visible only to that clinic&apos;s staff, inside their signed-in account.</li>
+              </List>
+
+              <H3>Keeping and deleting it</H3>
+              <p>
+                A lead, once brought in, is the clinic&apos;s record of an enquiry made to it, and is kept and deleted
+                like the clinic&apos;s other records, as section 9 describes. A person who wants their enquiry removed
+                can ask the clinic, or ask us at the address in section 14.
+              </p>
+              <p>
+                When the clinic disconnects Meta Ads, or the account owner removes MolarPlus from their Facebook
+                settings, we stop receiving leads and delete the stored Facebook tokens straight away. When a person
+                asks Meta to delete the data MolarPlus holds about their Facebook account, we delete their Facebook
+                connection and tokens and give them a confirmation code to check the request. Access can also be
+                removed at any time from Facebook at Settings &gt; Business integrations. Backup copies expire on our
+                rolling backup cycle, normally within 7 days.
+              </p>
+            </section>
+
+            <section>
+              <H2>8. How we protect information</H2>
               <List>
                 <li>All traffic to and from the Service is encrypted in transit (HTTPS)</li>
                 <li>Credentials for connected services are encrypted at rest, and sign-in PINs are stored only as secure hashes</li>
@@ -226,7 +292,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>8. How long we keep it</H2>
+              <H2>9. How long we keep it</H2>
               <p>
                 We keep account and clinic records for as long as the clinic&apos;s account is active. When an account
                 is closed, the clinic can export its data for 30 days, after which it is deleted from our live systems.
@@ -236,7 +302,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>9. Your rights</H2>
+              <H2>10. Your rights</H2>
               <p>Subject to applicable law, including India&apos;s Digital Personal Data Protection Act, 2023, you can:</p>
               <List>
                 <li>Ask for a summary of the personal information we hold about you</li>
@@ -253,7 +319,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>10. Children</H2>
+              <H2>11. Children</H2>
               <p>
                 MolarPlus accounts are for adults (18 and over) who run or work at a clinic. Clinics may record the
                 details of patients who are children; in that case the clinic is responsible for obtaining the consent
@@ -262,7 +328,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>11. Cookies</H2>
+              <H2>12. Cookies</H2>
               <p>
                 We use cookies and similar technologies to keep you signed in and to understand how the website is used.
                 See our <Link href="/cookies-policy" className="text-blue-600 hover:text-blue-700">Cookies Policy</Link>.
@@ -270,7 +336,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>12. Changes to this policy</H2>
+              <H2>13. Changes to this policy</H2>
               <p>
                 We may update this policy from time to time. We will post the new version on this page and update the
                 date at the top, and we will tell clinics by email or in the app about any significant change.
@@ -278,7 +344,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>13. Contact and grievance officer</H2>
+              <H2>14. Contact and grievance officer</H2>
               <p>For questions, requests or complaints about privacy, please contact our Grievance Officer:</p>
               <p className="mt-2">
                 <strong>Email:</strong> support@molarplus.com
