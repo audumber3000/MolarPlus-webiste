@@ -9,7 +9,8 @@
  *   - RDS `molarplus-db`, ap-south-1: storage encrypted, 7 day backups,
  *     not publicly accessible. EC2 volumes encrypted.
  *   - Files in Cloudflare R2, served through presigned URLs.
- *   - Anthropic (note drafting, handwriting extraction), OpenAI (report
+ *   - Anthropic (note drafting, handwriting extraction; from November 2026
+ *     the WhatsApp receptionist and Google profile agent), OpenAI (report
  *     analysis), MSG91 / Meta / WA Reach (messaging), ZeptoMail (email),
  *     Sentry, PostHog, Cashfree, Dodo Payments, Google integrations.
  * Re-check before adding to either list. A safeguard that is not real is
@@ -227,8 +228,8 @@ export const SUBPROCESSORS: Subprocessor[] = [
   },
   {
     name: 'Anthropic',
-    purpose: 'AI-assisted clinical note drafting and handwriting extraction',
-    data: 'Only the content a clinician submits to these features',
+    purpose: 'AI-assisted clinical note drafting and handwriting extraction, and the WhatsApp receptionist and Google profile agent a clinic switches on',
+    data: 'Only what each feature needs: the content a clinician submits, or for the AI agents the chat, review and clinic details described in the Privacy Policy',
   },
   {
     name: 'OpenAI',

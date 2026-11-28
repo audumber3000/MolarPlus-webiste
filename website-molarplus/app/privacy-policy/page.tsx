@@ -5,7 +5,7 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Privacy Policy - MolarPlus Dental Clinic Management Software',
   description:
-    'MolarPlus Privacy Policy. What we collect, how we use and protect it, who we share it with, how Google Calendar and Meta lead ads data are handled, and your rights.',
+    'MolarPlus Privacy Policy. What we collect, how we use and protect it, who we share it with, how Google Calendar, Meta lead ads and the optional AI features handle data, and your rights.',
   keywords: 'MolarPlus privacy policy, dental software privacy, clinic management data protection, DPDP',
   alternates: { canonical: `${SITE_URL}/privacy-policy` },
   openGraph: {
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
       <section className="pt-12 pb-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Privacy Policy</h1>
-          <p className="text-gray-600 mb-8">Last updated: 25 November 2026</p>
+          <p className="text-gray-600 mb-8">Last updated: 28 November 2026</p>
 
           <div className="prose prose-lg max-w-none space-y-8 text-gray-700">
             <section>
@@ -88,6 +88,10 @@ export default function PrivacyPolicyPage() {
                   <strong>Data from connected services:</strong> only when the clinic chooses to connect one, such as
                   Google Calendar (see section 6) or the clinic&apos;s Facebook Page for ad leads (see section 7).
                 </li>
+                <li>
+                  <strong>Data used by the AI features:</strong> only when the clinic switches one on, as section 8
+                  describes.
+                </li>
               </List>
             </section>
 
@@ -119,6 +123,7 @@ export default function PrivacyPolicyPage() {
                 <li><strong>Payments:</strong> Cashfree Payments (India) and Dodo Payments (outside India)</li>
                 <li><strong>Notifications and analytics:</strong> Google Firebase, PostHog and Sentry</li>
                 <li><strong>Services a clinic chooses to connect:</strong> for example Google Calendar, Meta (Facebook and Instagram lead ads) or the clinic&apos;s own WhatsApp number</li>
+                <li><strong>AI services:</strong> Anthropic (the Claude AI models), for AI-assisted note drafting and handwriting extraction, and for the AI features a clinic switches on (see section 8)</li>
               </List>
               <p className="mt-4">
                 We may also disclose information when required by law or a valid legal request, or to protect the
@@ -158,7 +163,7 @@ export default function PrivacyPolicyPage() {
                 <li>Events from the chosen calendars appear on the clinic&apos;s MolarPlus calendar as read-only busy time, so staff do not double-book a doctor. MolarPlus never changes or deletes these events.</li>
                 <li>The clinic&apos;s MolarPlus appointments are written to the MolarPlus calendar and kept up to date when they are booked, moved or cancelled. Patient phone numbers and clinical notes are never sent to Google, and the clinic chooses whether event titles show the patient&apos;s name, their initials, or only the word &quot;Appointment&quot;.</li>
                 <li>Google data, whether raw or aggregated and anonymized, is used only to provide and improve these calendar features for the clinic that connected it. It is not used for advertising, credit or lending decisions, or any other purpose, and it is not sold.</li>
-                <li>Google data is not used to develop, improve or train AI or machine learning models, and it is not sent to any AI or machine learning service.</li>
+                <li>Google Calendar data is not used to develop, improve or train AI or machine learning models, and it is not sent to any AI or machine learning service.</li>
                 <li>People at MolarPlus do not read Google data, except with the clinic&apos;s permission for support, for security, or where the law requires it.</li>
               </List>
 
@@ -186,7 +191,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 When the clinic disconnects Google Calendar, we revoke our access with Google and delete the stored
                 Google events, calendar list and tokens straight away. If the clinic&apos;s MolarPlus account is closed,
-                its Google data is deleted along with its other records, as section 9 describes. Backup copies expire
+                its Google data is deleted along with its other records, as section 10 describes. Backup copies expire
                 on our rolling backup cycle, normally within 7 days. The owner
                 can also choose to remove the MolarPlus calendar from the Google account when disconnecting. Access can
                 also be removed from the Google account at any time at{' '}
@@ -263,8 +268,8 @@ export default function PrivacyPolicyPage() {
               <H3>Keeping and deleting it</H3>
               <p>
                 A lead, once brought in, is the clinic&apos;s record of an enquiry made to it, and is kept and deleted
-                like the clinic&apos;s other records, as section 9 describes. A person who wants their enquiry removed
-                can ask the clinic, or ask us at the address in section 14.
+                like the clinic&apos;s other records, as section 10 describes. A person who wants their enquiry removed
+                can ask the clinic, or ask us at the address in section 15.
               </p>
               <p>
                 When the clinic disconnects Meta Ads, or the account owner removes MolarPlus from their Facebook
@@ -277,7 +282,90 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>8. How we protect information</H2>
+              <H2>8. AI features: the WhatsApp receptionist and the Google profile agent</H2>
+              <p>
+                MolarPlus offers two optional AI features. Each stays off until the clinic owner switches it on, and
+                the owner can switch it off at any time from Control Center &gt; AI Agents.
+              </p>
+
+              <H3>What they do</H3>
+              <List>
+                <li>
+                  <strong>WhatsApp receptionist.</strong> Answers patients who message the clinic&apos;s own WhatsApp
+                  number, and books, moves or cancels their appointments within the clinic&apos;s opening hours and
+                  booking rules. It hands anything clinical or urgent, and questions about bills, reports or
+                  complaints, to the clinic&apos;s team. It never gives medical advice, and it tells anyone who asks
+                  that it is an automated assistant. A clinic can use it in suggest mode, where it only drafts replies
+                  for staff to send.
+                </li>
+                <li>
+                  <strong>Google profile agent.</strong> Drafts replies to the clinic&apos;s Google reviews and short,
+                  informational posts for its Google Business Profile. The clinic approves them, except that the owner
+                  may let replies to 4 and 5-star reviews post by themselves. Replies to reviews of 3 stars or below
+                  always wait for the clinic, and replies never mention anyone&apos;s health or treatment.
+                </li>
+              </List>
+
+              <H3>What is processed</H3>
+              <List>
+                <li>
+                  For the WhatsApp receptionist: the recent messages in that chat, the first name and upcoming
+                  appointments linked to that WhatsApp number at that clinic, the clinic&apos;s free appointment times,
+                  and the clinic details the clinic chose to share (such as hours, address, doctors, treatments and,
+                  if the clinic allows it, prices).
+                </li>
+                <li>
+                  For the Google profile agent: the reviewer&apos;s first name, the star rating and review text, and
+                  the clinic&apos;s name, phone and chosen sign-off; for posts, the clinic&apos;s name, city,
+                  treatments and the topics it asked for.
+                </li>
+                <li>
+                  Case papers, clinical notes, prescriptions, X-rays, bills and patients&apos; phone numbers are not
+                  sent to the AI service, beyond anything a patient writes in the chat itself.
+                </li>
+              </List>
+
+              <H3>Who processes it</H3>
+              <p>
+                The AI features use the Claude models of Anthropic, PBC, which processes this information as our
+                sub-processor, only to produce the reply or draft the clinic asked for. Under Anthropic&apos;s
+                commercial terms it does not use this information to train its models, and it keeps it only for a
+                short period for safety and abuse monitoring. Anthropic is based in the United States, so this
+                information may be processed outside India, under contractual safeguards. Replies are sent from the
+                clinic&apos;s own WhatsApp number or Google profile.
+              </p>
+
+              <H3>Google Business Profile data</H3>
+              <p>
+                The Google profile agent needs the clinic owner to connect the Google account that manages the
+                clinic&apos;s Business Profile. MolarPlus then reads that location&apos;s reviews and replies, and
+                posts the replies and updates the clinic approved or allowed. Review text is sent to Anthropic only to
+                draft that clinic&apos;s reply, a feature the clinic switched on. Google Business Profile data is not
+                used to develop, improve or train AI or machine learning models, ours or anyone else&apos;s, and it is
+                not used for advertising or sold. Its tokens are encrypted at rest, and when the clinic disconnects,
+                we revoke our access with Google and delete the stored reviews, drafts and tokens straight away. Our
+                use of this data also follows the Google API Services User Data Policy, as section 6 describes.
+              </p>
+
+              <H3>Records and control</H3>
+              <List>
+                <li>
+                  Every decision the receptionist makes is recorded for the clinic, so its staff can see what was said
+                  and why. These records are deleted after 90 days.
+                </li>
+                <li>
+                  A patient can ask to talk to a person at any time. Staff can take over or stop the receptionist in
+                  any chat, and it steps back from a chat as soon as someone from the clinic replies.
+                </li>
+                <li>
+                  People at MolarPlus look at these records only for support with the clinic&apos;s permission, for
+                  security, to check the AI features work safely, or where the law requires it.
+                </li>
+              </List>
+            </section>
+
+            <section>
+              <H2>9. How we protect information</H2>
               <List>
                 <li>All traffic to and from the Service is encrypted in transit (HTTPS)</li>
                 <li>Credentials for connected services are encrypted at rest, and sign-in PINs are stored only as secure hashes</li>
@@ -292,7 +380,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>9. How long we keep it</H2>
+              <H2>10. How long we keep it</H2>
               <p>
                 We keep account and clinic records for as long as the clinic&apos;s account is active. When an account
                 is closed, the clinic can export its data for 30 days, after which it is deleted from our live systems.
@@ -302,7 +390,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>10. Your rights</H2>
+              <H2>11. Your rights</H2>
               <p>Subject to applicable law, including India&apos;s Digital Personal Data Protection Act, 2023, you can:</p>
               <List>
                 <li>Ask for a summary of the personal information we hold about you</li>
@@ -319,7 +407,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>11. Children</H2>
+              <H2>12. Children</H2>
               <p>
                 MolarPlus accounts are for adults (18 and over) who run or work at a clinic. Clinics may record the
                 details of patients who are children; in that case the clinic is responsible for obtaining the consent
@@ -328,7 +416,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>12. Cookies</H2>
+              <H2>13. Cookies</H2>
               <p>
                 We use cookies and similar technologies to keep you signed in and to understand how the website is used.
                 See our <Link href="/cookies-policy" className="text-blue-600 hover:text-blue-700">Cookies Policy</Link>.
@@ -336,7 +424,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>13. Changes to this policy</H2>
+              <H2>14. Changes to this policy</H2>
               <p>
                 We may update this policy from time to time. We will post the new version on this page and update the
                 date at the top, and we will tell clinics by email or in the app about any significant change.
@@ -344,7 +432,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <H2>14. Contact and grievance officer</H2>
+              <H2>15. Contact and grievance officer</H2>
               <p>For questions, requests or complaints about privacy, please contact our Grievance Officer:</p>
               <p className="mt-2">
                 <strong>Email:</strong> support@molarplus.com

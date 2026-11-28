@@ -27,7 +27,7 @@ export default function TermsOfUsePage() {
       <section className="pt-12 pb-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Terms of Use</h1>
-          <p className="text-gray-500 mb-10">Last updated: 16 November 2026</p>
+          <p className="text-gray-500 mb-10">Last updated: 28 November 2026</p>
 
           <div className="prose prose-lg max-w-none space-y-8 text-gray-700">
 
@@ -216,7 +216,41 @@ export default function TermsOfUsePage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">14. Contact Us</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">14. AI Features</h2>
+              <p>
+                The Service includes optional AI features, such as the WhatsApp receptionist and the Google profile
+                agent, which write and send replies on the clinic&apos;s behalf. They are off until you switch them on,
+                and you can switch them off at any time. If you use them, you agree that:
+              </p>
+              <ul className="list-disc pl-6 space-y-2 mt-4">
+                <li>
+                  AI can make mistakes. Replies are written by software from the information you give it, and you
+                  remain responsible for the messages, bookings and review replies sent from your clinic&apos;s number
+                  or profile, as you would be for a member of staff
+                </li>
+                <li>
+                  The AI features are not medical advice and are not a substitute for a clinician. They are designed
+                  to hand anything clinical, urgent or sensitive to your team, and you agree to keep someone available
+                  to pick those chats up
+                </li>
+                <li>
+                  You will keep the information the AI features rely on accurate, such as your opening hours,
+                  treatments, prices and answers to common questions
+                </li>
+                <li>
+                  Where the law requires it, you will let patients know that some replies may be automated. The
+                  WhatsApp receptionist says it is an automated assistant whenever a patient asks
+                </li>
+                <li>
+                  Information the AI features process is handled as our{' '}
+                  <Link href="/privacy-policy" className="text-blue-600 hover:text-blue-700">Privacy Policy</Link>{' '}
+                  describes, including by our AI provider, Anthropic
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">15. Contact Us</h2>
               <p>For any questions regarding these Terms of Use, please contact:</p>
               <p className="mt-2">
                 <strong>Email:</strong> support@molarplus.com<br />
