@@ -133,7 +133,7 @@ export const TERMS: LegalSection[] = [
     heading: "Plans and payment",
     paragraphs: [
       `New clinics receive a ${TRIAL_DAYS}-day trial of the ${TRIAL_PLAN} plan. After the trial, continued use needs a paid plan: ${PLANS.map((plan) => `${plan.name} at ${rupees(plan.monthly)} a month or ${rupees(plan.annual)} a year`).join(", or ")}.`,
-      `Plans are paid in advance, by the month or by the year, to ${SITE.legalName}. A plan starts as soon as its payment succeeds. Prices may change; a change applies from your next renewal, and we will tell you before it does. Taxes are added where they apply.`,
+      `Plans are paid in advance, by the month or by the year, to ${SITE.legalName} A plan starts as soon as its payment succeeds. Prices may change; a change applies from your next renewal, and we will tell you before it does. Taxes are added where they apply.`,
       "Refunds are covered by the refund policy.",
     ],
   },
@@ -181,7 +181,7 @@ export const REFUNDS: LegalSection[] = [
   {
     heading: "Overview",
     paragraphs: [
-      `Curogrid is sold and operated by ${SITE.legalName}. This policy explains when a paid plan is refunded and how cancelling works. It covers every paid plan, ${PLANS.map((plan) => plan.name).join(" and ")}, on monthly and yearly billing.`,
+      `Curogrid is sold and operated by ${SITE.legalName} This policy explains when a paid plan is refunded and how cancelling works. It covers every paid plan, ${PLANS.map((plan) => plan.name).join(" and ")}, on monthly and yearly billing.`,
       `Every clinic starts with a ${TRIAL_DAYS}-day trial of the ${TRIAL_PLAN} plan, without paying. The trial is not charged, so it is not covered by this policy: if you do not choose a plan when it ends, nothing is billed and no refund is needed.`,
     ],
   },

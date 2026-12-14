@@ -16,9 +16,27 @@ export type IconName =
   | "pin"
   | "lock"
   | "tag"
-  | "export";
+  | "export"
+  | "private"
+  | "cancel";
 
 const PATHS: Record<IconName, React.ReactNode> = {
+  // A folder with a closed padlock: the records stay with the clinic.
+  private: (
+    <>
+      <path d="M3 6h7l2 2h9v12H3z" />
+      <path d="M10 13.5h4.5v4H10z" />
+      <path d="M11 13.5v-1.6a1.25 1.25 0 0 1 2.5 0v1.6" />
+    </>
+  ),
+  // A calendar with its last month crossed: stop when you want.
+  cancel: (
+    <>
+      <path d="M3 5.5h18V21H3z" />
+      <path d="M3 9.5h18M8 3v4M16 3v4" />
+      <path d="M9.5 12.5l5 5M14.5 12.5l-5 5" />
+    </>
+  ),
   // A token slip with its number lines.
   token: (
     <>

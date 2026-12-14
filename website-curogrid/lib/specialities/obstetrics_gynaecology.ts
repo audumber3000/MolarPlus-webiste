@@ -1,4 +1,5 @@
 import type { Speciality } from "./types";
+import { PHONE_APPS } from "@/lib/site";
 
 /**
  * Curogrid Gynae. Re-checked against the app repo on 17 October 2026:
@@ -201,7 +202,7 @@ export const OBSTETRICS_GYNAECOLOGY: Speciality = {
     },
     {
       q: "Is there a phone app for the doctor?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the visit and opens a patient's Pregnancy tab, with the weeks, the due date and the baby's stage, on the phone.",
+      a: `Yes, for ${PHONE_APPS}. The doctor sees the line, writes the visit and opens a patient's Pregnancy tab, with the weeks, the due date and the baby's stage, on the phone.`,
     },
   ],
 };

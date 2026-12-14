@@ -1,5 +1,6 @@
 import type { Speciality } from "./types";
 import { GENERAL_COURSE } from "./types";
+import { PHONE_APPS } from "@/lib/site";
 
 /**
  * Curogrid Eye. Every list is copied from the app repo as it stood on
@@ -155,7 +156,7 @@ export const OPHTHALMOLOGY: Speciality = {
     },
     {
       q: "Is there a phone app for an eye clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the visit and opens a patient's Eyes tab on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONE_APPS}. The doctor sees the line, writes the visit and opens a patient's Eyes tab on the phone. Curogrid also runs in any web browser, on a computer or a tablet.`,
     },
   ],
 };

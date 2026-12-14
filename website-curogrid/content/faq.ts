@@ -13,6 +13,9 @@ import {
 } from "./pricing";
 import { SPECIALITIES } from "@/lib/specialities";
 import { STORE_NOTE } from "./pages";
+import { PLANNED, PLANNED_ORDER, dueLine, plannedFaq } from "./roadmap";
+import { STATS, STATS_AS_OF } from "./proof";
+import { SITE } from "@/lib/site";
 
 /**
  * General questions, for the homepage, /pricing and /faq. Speciality
@@ -38,7 +41,7 @@ const allSpecialities = SPECIALITIES.map((s) => s.name.toLowerCase());
 export const ABOUT_FAQS: Faq[] = [
   {
     q: "What is Curogrid?",
-    a: "Curogrid is clinic management software for clinics in India. It handles tokens and the waiting line, appointments, patient files, prescriptions, tests, billing and stock, and it works in a web browser and on a phone app. It is made by Clino Health in Pune, the company behind MolarPlus.",
+    a: `Curogrid is clinic management software for clinics in India. It handles tokens and the waiting line, appointments, patient files, prescriptions, tests, billing and stock, and it works in a web browser and on a phone app. It is made by Clino Health in Pune, the company behind MolarPlus, and operated by ${SITE.legalName}`,
   },
   {
     q: "Which specialities does Curogrid support?",
@@ -55,6 +58,10 @@ export const ABOUT_FAQS: Faq[] = [
   {
     q: "Is Curogrid for hospitals?",
     a: "Not yet. Curogrid today is for clinics and OPD work, and a hospital can run its OPD on it. Admitting a patient, the bed board and the discharge summary are not built. They are being built, with plans for hospitals of 10 to 25 beds to follow, and no date has been set.",
+  },
+  {
+    q: "Curogrid is newer than some clinic software. Why trust it with my records?",
+    a: `Because you can check every part of it before you commit. Curogrid is made by ${SITE.parent}, the Pune company behind MolarPlus, and ${STATS[0].value} clinics run their day on it (as of ${STATS_AS_OF}). Records are kept on Amazon Web Services in Mumbai, encrypted and backed up every day, and they are never sold or shared with drug companies, insurers or advertisers. The whole clinic can be downloaded as one file at any time. You start with a ${TRIAL_DAYS}-day free trial, pay month by month if you like, and can cancel whenever you want.`,
   },
   {
     q: "I run a dental clinic. Should I use Curogrid?",
@@ -104,7 +111,7 @@ export const PRICING_FAQS: Faq[] = [
 export const PRODUCT_FAQS: Faq[] = [
   {
     q: "Does Curogrid work on a phone?",
-    a: `Yes. Curogrid has a phone app for Android and iPhone as well as the web version. The doctor can see the line, call the next patient and write the visit from the phone, and the desk can give tokens, raise bills and take payments.${STORE_NOTE}`,
+    a: `Yes. Curogrid has a phone app as well as the web version. The doctor can see the line, call the next patient and write the visit from the phone, and the desk can give tokens, raise bills and take payments.${STORE_NOTE}`,
   },
   {
     q: "Do I need to install anything on the clinic computer?",
@@ -120,7 +127,7 @@ export const PRODUCT_FAQS: Faq[] = [
   },
   {
     q: "Does Curogrid send reminders to patients?",
-    a: `Yes. Curogrid sends reminders by WhatsApp and email. On ${plus.name} they go from the Curogrid number, and on ${pro.name} from your clinic's own WhatsApp number. SMS is not available yet.`,
+    a: `Yes. Curogrid sends reminders by WhatsApp and email. On ${plus.name} they go from the Curogrid number, and on ${pro.name} from your clinic's own WhatsApp number. SMS is not available yet. ${PLANNED.sms.why} ${dueLine("sms")}`,
   },
   {
     q: "Which reports does Curogrid have?",
@@ -133,11 +140,25 @@ export const PRODUCT_FAQS: Faq[] = [
 ];
 
 /** Four on the home page: the phone has its own section there, and the hero already says what Curogrid is. */
-export const HOME_FAQS: Faq[] = [ABOUT_FAQS[1], PRICING_FAQS[0], PRICING_FAQS[1], ABOUT_FAQS[4]];
+export const HOME_FAQS: Faq[] = [
+  ABOUT_FAQS[1],
+  PRICING_FAQS[0],
+  PRICING_FAQS[1],
+  ABOUT_FAQS.find((f) => f.q.startsWith("Curogrid is newer"))!,
+  ABOUT_FAQS[4],
+];
+
+/**
+ * What Curogrid does not do yet, each with what works today, why, and
+ * when it is due (content/roadmap.ts). One list, so a doctor comparing
+ * software finds every "no" in one place, with a reason beside it.
+ */
+export const NOT_YET_FAQS: Faq[] = PLANNED_ORDER.map(plannedFaq);
 
 /** The groups on /faq, in order. /faq.md and /llms-full.txt print the same. */
 export const FAQ_GROUPS: ReadonlyArray<{ title: string; items: ReadonlyArray<Faq> }> = [
   { title: "About Curogrid", items: ABOUT_FAQS },
   { title: "Price and trial", items: PRICING_FAQS },
   { title: "Using it", items: PRODUCT_FAQS },
+  { title: "Not in Curogrid yet", items: NOT_YET_FAQS },
 ];

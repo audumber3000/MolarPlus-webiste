@@ -59,7 +59,9 @@ export function buildMetadata({ title, description, path, index = true, article 
   return {
     title: named ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    // One language for now. Saying so lets search engines serve this page
+    // for Indian English searches; a Hindi page joins this list when it exists.
+    alternates: { canonical: url, languages: { "en-IN": url, "x-default": url } },
     robots: index
       ? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 }
       : { index: false, follow: true },

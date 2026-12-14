@@ -1,5 +1,6 @@
 import { GST_PERCENT, PLANS, TRIAL_DAYS, TRIAL_PLAN, rupees } from "@/content/pricing";
 import type { Speciality } from "@/lib/specialities";
+import { PLANNED, plannedFaq } from "@/content/roadmap";
 
 /**
  * Pieces of the speciality page (ShowcasePage), kept apart so they stay small.
@@ -21,6 +22,8 @@ import type { Speciality } from "@/lib/specialities";
  * - offline: the phone app's AppBanners.tsx ("Nothing can be saved
  *   until the internet is back") and consult/components/visit/VisitForm.tsx
  * - language: neither app has a translation layer; every screen is English
+ * The ABDM, offline and language answers come from content/roadmap.ts,
+ * with the reason and the date due, so they change in one place.
  */
 export function sharedFaqs(s: Speciality) {
   const [plus, pro] = PLANS;
@@ -33,13 +36,10 @@ export function sharedFaqs(s: Speciality) {
       q: "Does Curogrid send appointment reminders on WhatsApp?",
       a: `Yes. Curogrid sends the patient a reminder before the appointment by WhatsApp and email, and can send the prescription, the bill and the receipt the same way. On ${plus.name} the WhatsApp messages go from the Curogrid number. On ${pro.name} they go from your clinic's own number.`,
     },
-    {
-      q: "Is Curogrid ABDM compliant, and does it support ABHA?",
-      a: "Not yet. A patient's 14-digit ABHA number can be recorded on their file, where it is marked as not checked with ABDM. Curogrid does not yet verify an ABHA number, create one or share records through ABDM.",
-    },
+    plannedFaq("abdm"),
     {
       q: "Does Curogrid work offline or in Hindi?",
-      a: "No. Curogrid needs an internet connection. The phone app tells you when it is offline and saves nothing until the connection is back, and on a computer a visit you are typing is kept on that computer until it can be saved. The screens are in English only.",
+      a: `Not yet. ${PLANNED.offline.today} ${PLANNED.languages.today} ${PLANNED.languages.why} Hindi prescriptions are due ${PLANNED.languages.due ?? "later"}; working offline has no date yet.`,
     },
   ];
 }

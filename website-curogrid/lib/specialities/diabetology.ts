@@ -1,4 +1,5 @@
 import type { Speciality } from "./types";
+import { PHONE_APPS } from "@/lib/site";
 
 /**
  * Curogrid Diabetes. Every list is copied from the app repo as it stood on
@@ -150,7 +151,7 @@ export const DIABETOLOGY: Speciality = {
     },
     {
       q: "Is there a phone app for a diabetes clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the review and opens a patient's Sugar control tab on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONE_APPS}. The doctor sees the line, writes the review and opens a patient's Sugar control tab on the phone. Curogrid also runs in any web browser, on a computer or a tablet.`,
     },
   ],
 };

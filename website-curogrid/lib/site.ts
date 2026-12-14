@@ -87,6 +87,20 @@ export const APP_LINKS: {
   windows: null,
 };
 
+/**
+ * When the iPhone app is due in the App Store, said on the site until
+ * `APP_LINKS.appStore` is set. Set by the owner on 14 December 2026; change
+ * it the day it slips. content/roadmap.ts reads it too.
+ */
+export const IPHONE_DUE = "in December 2026";
+
+/** "Android and iPhone" once both apps are listed; until then it says
+ *  when the iPhone app is due, so no page promises an app nobody can
+ *  download. */
+export const PHONE_APPS = APP_LINKS.appStore ? "Android and iPhone" : `Android, with the iPhone app due ${IPHONE_DUE}`;
+/** For a title or a short line, where the due date would not fit. */
+export const PHONE_APPS_SHORT = APP_LINKS.appStore ? "Android and iPhone" : "Android";
+
 export const SIGNUP_URL = `${SITE.appUrl}/signup`;
 export const LOGIN_URL = `${SITE.appUrl}/login`;
 

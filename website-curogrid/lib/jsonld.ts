@@ -41,7 +41,7 @@ export function organizationSchema() {
     url: SITE.url,
     logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
     description: SITE.description,
-    parentOrganization: { "@type": "Organization", name: SITE.parent, url: SITE.parentUrl },
+    parentOrganization: { "@type": "Organization", name: SITE.parent, legalName: SITE.legalName, url: SITE.parentUrl },
     ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
     areaServed: { "@type": "Country", name: "India" },
     address: {
@@ -100,7 +100,8 @@ export function softwareApplicationSchema(page?: {
     name: page?.name ?? SITE.name,
     applicationCategory: "BusinessApplication",
     applicationSubCategory: page?.category ?? "Clinic management software",
-    operatingSystem: "Web, Android, iOS, Windows",
+    // Only the platforms someone can install today; the web app covers Windows and Mac.
+    operatingSystem: ["Web", ...(APP_LINKS.playStore ? ["Android"] : []), ...(APP_LINKS.appStore ? ["iOS"] : [])].join(", "),
     url: edition ? url : SITE.url,
     description: page?.description ?? SITE.description,
     inLanguage: "en-IN",

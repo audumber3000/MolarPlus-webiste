@@ -115,7 +115,7 @@ export const INCLUDED_IN_EVERY_PLAN = [
   "Online booking page for patients",
   "Google Reviews",
   `${REPORTS.length} practice reports, plus staff attendance and an activity log`,
-  "Web, Android, iPhone and Windows",
+  "The web app and the Android app, with the iPhone app when it is listed",
 ];
 
 /**
@@ -203,3 +203,20 @@ export const HOSPITAL_PLANS: HospitalPlan[] = [
 export function rupees(amount: number) {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
+
+/**
+ * What a year of clinic software costs elsewhere, for the comparison on the
+ * home and pricing pages (components/sections/PriceCompare.tsx).
+ *
+ * These are the published yearly prices of the entry and the top clinic
+ * plan of one of India's largest clinic software makers, before GST, read
+ * from its own pricing page on 13 December 2026. The owner chose not to
+ * name it (14 December 2026). Re-check before changing the date, and never
+ * widen this to "all other software".
+ */
+export const MARKET_PRICE = {
+  low: 12000,
+  high: 18000,
+  checked: { iso: "2026-12-13", text: "13 December 2026" },
+  source: "Published yearly prices of the entry and top clinic plans of one of India's largest clinic software makers, before GST",
+} as const;

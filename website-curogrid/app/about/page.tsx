@@ -86,6 +86,11 @@ export default function AboutPage() {
             Curogrid is made by {SITE.parent}, whose office is in Pune, Maharashtra. The same company
             makes MolarPlus for dental clinics and dental labs.
           </p>
+          <p className="measure mt-4 text-body text-gray-700">
+            You may see more than one name, and they are the same company. {SITE.parent} is the name we work under.{" "}
+            {SITE.legalName} is the registered company behind it: it is the name on your invoice and your payment.
+            On Google Play the app is listed by ClinoHealth Systems. MolarPlus is our product for dentists, not a separate maker of Curogrid.
+          </p>
           <dl className="mt-8 max-w-3xl divide-y divide-gray-200 border-y border-gray-200">
             <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
               <dt className="text-[0.9375rem] font-semibold text-gray-500">Made by</dt>

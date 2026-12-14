@@ -140,7 +140,7 @@ export function Footer() {
             <a href={SITE.parentUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
               {SITE.parent}
             </a>{" "}
-            product, operated by {SITE.legalName}. {ADDRESS_LINE}.
+            product, operated by {SITE.legalName} {ADDRESS_LINE}.
           </p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-5">

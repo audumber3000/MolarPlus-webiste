@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container, Section, SectionHeader } from "@/components/ui/Section";
 import { PageHero } from "@/components/PageHero";
 import { PricingCards } from "@/components/sections/PricingCards";
+import { PriceCompare } from "@/components/sections/PriceCompare";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
@@ -58,7 +59,9 @@ export default function PricingPage() {
         </Container>
       </Section>
 
-      <Section tone="alt">
+      <PriceCompare placement="pricing_compare" tone="alt" />
+
+      <Section>
         <Container>
           <SectionHeader
             title={`What is the difference between ${plus.name} and ${pro.name}?`}
@@ -111,7 +114,7 @@ export default function PricingPage() {
         </Container>
       </Section>
 
-      <Section>
+      <Section tone="alt">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
             <div>
@@ -132,7 +135,7 @@ export default function PricingPage() {
       </Section>
 
       {/* Price questions only. The product questions are on /faq and /features. */}
-      <FaqSection items={PRICING_FAQS} title="Questions about Curogrid's price" tone="alt" />
+      <FaqSection items={PRICING_FAQS} title="Questions about Curogrid's price" />
       <CtaBand placement="pricing_footer" />
     </>
   );

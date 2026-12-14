@@ -1,5 +1,6 @@
 import type { Speciality } from "./types";
 import { GENERAL_COURSE } from "./types";
+import { PHONE_APPS } from "@/lib/site";
 
 /**
  * Curogrid Paeds. Re-checked against the app repo on 17 October 2026:
@@ -176,7 +177,7 @@ export const PAEDIATRICS: Speciality = {
     },
     {
       q: "Is there a phone app for a children's clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the visit and opens a child's growth chart on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONE_APPS}. The doctor sees the line, writes the visit and opens a child's growth chart on the phone. Curogrid also runs in any web browser, on a computer or a tablet.`,
     },
   ],
 };

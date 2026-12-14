@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { photoAlt } from "@/lib/photos";
 import Link from "next/link";
 import { Container, Section } from "@/components/ui/Section";
 import { TRUST_FACTS } from "@/content/pages";
@@ -15,13 +16,16 @@ export function TrustBand() {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <div className="relative aspect-[3/2] overflow-hidden rounded-md">
-            <Image src="/photos/heroes/trust.jpg" alt="" fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover grayscale" />
+            <Image src="/photos/heroes/trust.jpg" alt={photoAlt("/photos/heroes/trust.jpg")} fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover grayscale" />
             <div aria-hidden="true" className="absolute inset-0 bg-teal-700/45" />
           </div>
           <div>
             <h2 className="max-w-[22ch] text-[1.75rem] leading-tight font-bold tracking-tight text-white sm:text-h2">
-              Who makes it, and where your records are kept
+              Your patients&apos; records stay in India, and stay yours
             </h2>
+            <p className="measure mt-4 text-body-lg text-teal-100">
+              Kept in Mumbai, never sold, and yours to take with you. Clinic software that makes its money from the clinic, not from its patients&apos; data.
+            </p>
             <dl className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {TRUST_FACTS.map((fact) => (
                 <div key={fact.term} className="flex gap-4 border-t border-white/15 pt-4">

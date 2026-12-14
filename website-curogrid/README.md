@@ -33,6 +33,8 @@ key file in `public/` (a 32-character name ending `.txt`) proves ownership; do n
 | `content/pricing.ts` | Plans and prices. Mirrors `core/plans.py` in the app repo. |
 | `content/features.ts` | The four feature pages and the smaller feature list. |
 | `content/faq.ts` | General questions for home, pricing and `/faq`. |
+| `content/roadmap.ts` | **Every "not yet"** (ABDM, Hindi, iPhone, SMS, offline, video, ISO): what works today, why, and the date due. Change a date here the day it slips. |
+| `lib/photos.ts` | Alt text for the hero and band photos, from `public/photos/CREDITS.md`. |
 | `content/legal.ts` | The four legal pages. **Read its header before editing or launching.** |
 | `content/blog/` | Blog posts, as typed data in the repo (`guides.ts`, `specialities.ts`). |
 | `content/pages.ts` | Copy shared by a page and its Markdown twin (home facts, mobile, hospital, about). |

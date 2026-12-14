@@ -1,4 +1,5 @@
 import type { Speciality } from "./types";
+import { PHONE_APPS } from "@/lib/site";
 
 export const PHYSIOTHERAPY: Speciality = {
   slug: "physiotherapy-clinic-management-software",
@@ -178,7 +179,7 @@ export const PHYSIOTHERAPY: Speciality = {
     },
     {
       q: "Is there a phone app for a physiotherapy clinic?",
-      a: "Yes, for Android and iPhone. The physiotherapist sees the day's sessions, writes the assessment or session note with the body map and home exercises, and takes payment. A patient's file on the phone shows the same Sessions card. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONE_APPS}. The physiotherapist sees the day's sessions, writes the assessment or session note with the body map and home exercises, and takes payment. A patient's file on the phone shows the same Sessions card. Curogrid also runs in any web browser, on a computer or a tablet.`,
     },
   ],
 };

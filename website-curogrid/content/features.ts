@@ -1,6 +1,8 @@
 import { SHOTS, type Shot } from "@/lib/shots";
 import { SPECIALITIES } from "@/lib/specialities";
 import { OWN_WHATSAPP_ADDON, PLANS, PLAN_LIMITS, REPORTS, TRIAL_DAYS, TRIAL_PLAN, rupees } from "./pricing";
+import { PHONE_APPS } from "@/lib/site";
+import { PLANNED } from "./roadmap";
 
 const SPECIALITY_COUNT = SPECIALITIES.length;
 
@@ -263,6 +265,11 @@ export const FEATURE_PAGES: ReadonlyArray<FeaturePage> = [
         body: "At the end of the day, close it: one place to check what was billed and what was collected before the drawer is counted.",
       },
       {
+        // curogrid-backend/domains/finance (packages 0075, EMI schemes 0076), December 2026.
+        title: "Packages, EMI and GST",
+        body: "Sell a package of sessions and use it up visit by visit from the patient's file. Take payment by EMI through your finance partner, on the schemes your clinic offers. Add GST to a bill when it applies.",
+      },
+      {
         title: "Services priced once",
         body: "Your services and fees are set up once, starting from your speciality's list. A bill is then a few taps, and every bill has its own number in your series.",
       },
@@ -312,11 +319,16 @@ export const MORE_FEATURES: ReadonlyArray<{ name: string; body: string }> = [
   },
   {
     name: "Staff and roles",
-    body: "Each person signs in as themselves. You decide what a doctor or a receptionist is allowed to open.",
+    body: "Each person signs in as themselves. You decide what a doctor or a receptionist is allowed to open, starting from a ready role or from nothing ticked.",
+  },
+  {
+    // curogrid-app/src/modules/staff/clock/ and curogrid-backend/domains/scheduling/shift.py (December 2026).
+    name: "Clock in and out",
+    body: "Staff clock in when they arrive and out when they leave, with breaks taken off their hours. You can set the clinic's location so clocking in works only at the clinic. The owner sees who came late, with their reason.",
   },
   {
     name: "Reminders",
-    body: `Reminders to patients go out by WhatsApp and email. On the Pro plan they go from your clinic's own WhatsApp number; on Plus that is an add-on at ${rupees(OWN_WHATSAPP_ADDON.monthly)} a month. SMS is not available yet.`,
+    body: `Reminders to patients go out by WhatsApp and email. On the Pro plan they go from your clinic's own WhatsApp number; on Plus that is an add-on at ${rupees(OWN_WHATSAPP_ADDON.monthly)} a month. SMS is not available yet: ${PLANNED.sms.why.charAt(0).toLowerCase()}${PLANNED.sms.why.slice(1, -1)}, and SMS reminders are due ${PLANNED.sms.due}.`,
   },
   {
     name: "Consent forms",
@@ -365,7 +377,7 @@ export const BUYING_QUESTIONS: ReadonlyArray<{ ask: string; why: string; curogri
   {
     ask: "Does it work on a phone?",
     why: "The doctor is in the consulting room and the owner is often away from the clinic.",
-    curogrid: "Yes. There is a phone app for Android and iPhone that shows the line, the files and the bills.",
+    curogrid: `Yes. There is a phone app for ${PHONE_APPS} that shows the line, the files and the bills.`,
   },
   {
     ask: "Does it record how each bill was paid?",

@@ -3,6 +3,7 @@ import type { IconName } from "@/components/icons/CuroIcon";
 import { APP_LINKS, SITE } from "@/lib/site";
 import { SPECIALITIES } from "@/lib/specialities";
 import { HOSPITAL_PLANS, PLANS, TRIAL_DAYS, TRIAL_PLAN, rupees } from "./pricing";
+import { PLANNED } from "./roadmap";
 
 /**
  * The words of the pages that are not driven by another data file:
@@ -29,8 +30,25 @@ export const STORE_NOTE =
   APP_LINKS.playStore && APP_LINKS.appStore
     ? ""
     : APP_LINKS.playStore
-      ? " The Android app is on Google Play. The iPhone app is not in the App Store yet."
+      ? ` The Android app is on Google Play. The iPhone app is being listed on the App Store${PLANNED.iphone.due ? ` and is due ${PLANNED.iphone.due}` : ""}; until then Curogrid works in the iPhone's web browser.`
       : " The apps are being listed on Google Play and the App Store, and are not in the stores yet.";
+
+/**
+ * Where Curogrid runs, said the same way everywhere ("Runs on", the plan
+ * list, the structured data). A platform is named as an app only once its
+ * store link is set in `APP_LINKS`; until then it is "in the browser".
+ * There is no Windows app on sale: on a Windows computer Curogrid runs in
+ * the web browser, which is what "any web browser" covers.
+ */
+export const RUNS_ON = [
+  "Any web browser",
+  ...(APP_LINKS.playStore ? ["the Android app"] : []),
+  ...(APP_LINKS.appStore ? ["the iPhone app"] : []),
+].join(", ").replace(/, ([^,]*)$/, " and $1");
+
+export const RUNS_ON_DETAIL = APP_LINKS.appStore
+  ? `${RUNS_ON}, on computers, tablets and phones`
+  : `${RUNS_ON}, on computers, tablets and phones. The iPhone app is due${PLANNED.iphone.due ? ` ${PLANNED.iphone.due}` : " soon"}`;
 
 /** The one-paragraph answer to "what is Curogrid?". 40 to 60 words, and
  *  it stands alone when quoted. */
@@ -41,8 +59,8 @@ export const DEFINITION =
 export const KEY_FACTS: ReadonlyArray<{ term: string; detail: string }> = [
   { term: "What it is", detail: "Clinic management software" },
   { term: "Made for", detail: "Clinics in India, from one doctor to several branches" },
-  { term: "Made by", detail: `${SITE.parent}, Pune, the company behind MolarPlus` },
-  { term: "Runs on", detail: "Web browser, Android, iPhone and Windows" },
+  { term: "Made by", detail: `${SITE.parent}, Pune, the company behind MolarPlus. Operated by ${SITE.legalName}` },
+  { term: "Runs on", detail: RUNS_ON_DETAIL },
   { term: "Specialities", detail: `${SPECIALITY_COUNT}, each with its own setup` },
   { term: "Price", detail: `${rupees(PLANS[0].monthly)} or ${rupees(PLANS[1].monthly)} a month for the whole clinic, before GST` },
   { term: "Free trial", detail: `${TRIAL_DAYS} days of the ${TRIAL_PLAN} plan` },
@@ -237,8 +255,12 @@ export const PAIN_POINTS: ReadonlyArray<{ problem: string; fix: string; href: st
  * re-check of the hosting facts against the AWS account before launch.
  */
 export const TRUST_FACTS: ReadonlyArray<{ term: string; detail: string; href?: string; icon: IconName }> = [
-  { term: "Made in Pune", detail: `By ${SITE.parent}, the company behind MolarPlus.`, href: "/about", icon: "pin" },
   { term: "Records kept in India", detail: "On Amazon Web Services in Mumbai, encrypted, and backed up every day.", href: "/security", icon: "lock" },
-  { term: "One price for the clinic", detail: "Not per doctor. Every feature and every speciality setup is in both plans.", href: "/pricing", icon: "tag" },
+  // content/legal.ts, privacy policy: "We do not share patient records with advertisers, insurers or anyone else."
+  { term: "Never sold, never shared", detail: "Patient records are not sold, and not shared with drug companies, insurers or advertisers.", href: "/privacy", icon: "private" },
   { term: "Yours to take out", detail: "Patients, bills and payments export, and the whole clinic downloads as one file.", href: "/faq", icon: "export" },
+  // content/legal.ts, refund policy, "Cancelling".
+  { term: "Cancel any time", detail: "Pay month by month if you like. Cancelling keeps your records, ready to export.", href: "/refund-policy", icon: "cancel" },
+  { term: "Made in Pune", detail: `By ${SITE.parent}, the company behind MolarPlus. Operated by ${SITE.legalName}`, href: "/about", icon: "pin" },
+  { term: "One price for the clinic", detail: "Not per doctor. Every feature and every speciality setup is in both plans.", href: "/pricing", icon: "tag" },
 ];

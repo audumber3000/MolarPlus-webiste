@@ -15,14 +15,14 @@ import { TrustBand } from "@/components/sections/TrustBand";
 import { TrustMarks } from "@/components/sections/TrustMarks";
 import { ClientWall } from "@/components/sections/ClientWall";
 import { Testimonials } from "@/components/sections/Proof";
-import { PriceStrip } from "@/components/sections/PriceStrip";
+import { PriceCompare } from "@/components/sections/PriceCompare";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { softwareApplicationSchema } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
 import { SHOTS } from "@/lib/shots";
-import { APP_LINKS, SITE } from "@/lib/site";
+import { APP_LINKS, IPHONE_DUE, SITE } from "@/lib/site";
 import { HOME_FAQS } from "@/content/faq";
 import { FEATURE_PAGES } from "@/content/features";
 import { DEFINITION, SPECIALITY_COUNT } from "@/content/pages";
@@ -157,7 +157,7 @@ export default function HomePage() {
               </ul>
               <StoreBadges className="mt-8" />
               <p className="mt-3 text-small text-gray-600">
-                {APP_LINKS.appStore ? "" : "The iPhone app is not in the App Store yet. "}
+                {APP_LINKS.appStore ? "" : `The iPhone app is due in the App Store ${IPHONE_DUE}. `}
                 <Link href="/mobile-app" className="font-semibold text-teal-700 underline underline-offset-4">More about the phone app</Link>
               </p>
             </div>
@@ -171,7 +171,7 @@ export default function HomePage() {
 
       <Testimonials speciality="all" doctorWord="doctors" />
 
-      <PriceStrip placement="home_price" note="Every feature is in both plans." />
+      <PriceCompare placement="home_price" tone="tint" />
       <FaqSection items={HOME_FAQS} tone="alt" />
       <CtaBand placement="home_footer" />
     </>

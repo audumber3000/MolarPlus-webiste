@@ -7,13 +7,12 @@ import { TrialCta } from "@/components/Cta";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { buildMetadata } from "@/lib/seo";
-import { APP_LINKS } from "@/lib/site";
+import { APP_LINKS, IPHONE_DUE, PHONE_APPS_SHORT } from "@/lib/site";
 import { MOBILE_FAQS, MOBILE_SCREENS, MOBILE_TASKS } from "@/content/pages";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Clinic App for Doctors on Android and iPhone",
-  description:
-    "The Curogrid phone app: see the waiting line, call the next patient, open a patient's file and check the day's collection. Android and iPhone.",
+  title: `Clinic App for Doctors on ${PHONE_APPS_SHORT}`,
+  description: `The Curogrid phone app: see the waiting line, call the next patient, open a patient's file and check the day's collection. On ${PHONE_APPS_SHORT}${APP_LINKS.appStore ? "" : `, with the iPhone app due ${IPHONE_DUE}`}.`,
   path: "/mobile-app",
 });
 
@@ -23,7 +22,7 @@ export default function MobileAppPage() {
       <PageHero
         trail={[{ name: "Mobile app", path: "/mobile-app" }]}
         title="The Curogrid phone app for doctors and clinic staff"
-        lead="The Curogrid phone app is the Android and iPhone version of Curogrid clinic software. It signs in to the same clinic as the web version. The doctor sees the line, calls the next patient and writes the visit, the desk gives tokens and takes payments, and the owner checks the day's money from anywhere."
+        lead="The Curogrid phone app is the phone version of Curogrid clinic software. It signs in to the same clinic as the web version. The doctor sees the line, calls the next patient and writes the visit, the desk gives tokens and takes payments, and the owner checks the day's money from anywhere."
       >
         {ANY_STORE_LIVE ? <StoreBadges /> : <TrialCta placement="mobile_hero" tone="dark" />}
       </PageHero>
@@ -32,8 +31,8 @@ export default function MobileAppPage() {
         <Container>
           {ANY_STORE_LIVE && !APP_LINKS.appStore && (
             <p className="mb-12 text-body text-gray-700">
-              The Android app is on Google Play. The iPhone app is not in the App Store yet. On an iPhone,
-              Curogrid works in the web browser.
+              The Android app is on Google Play. The iPhone app is being listed on the App Store and is
+              due {IPHONE_DUE}. Until then, on an iPhone, Curogrid works in the web browser.
             </p>
           )}
           {!ANY_STORE_LIVE && (

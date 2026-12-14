@@ -182,7 +182,7 @@ export function mobileMarkdown(level = 2): string[] {
   return [
     h(level, `The ${SITE.name} phone app`),
     "",
-    `The ${SITE.name} phone app is the Android and iPhone version of ${SITE.name} clinic software. It signs in to the same clinic as the web version and is included in both plans.${STORE_NOTE}`,
+    `The ${SITE.name} phone app is the phone version of ${SITE.name} clinic software. It signs in to the same clinic as the web version and is included in both plans.${STORE_NOTE}`,
     "",
     `Page: ${pageUrl("/mobile-app")}`,
     "",

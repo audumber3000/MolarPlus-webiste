@@ -1,5 +1,6 @@
 import type { Speciality } from "./types";
 import { GENERAL_COURSE } from "./types";
+import { PHONE_APPS } from "@/lib/site";
 
 /**
  * Curogrid for general practice. Re-checked against the app repo on
@@ -196,7 +197,7 @@ export const GENERAL_PRACTICE: Speciality = {
     },
     {
       q: "Can I use it on my phone?",
-      a: "Yes. Curogrid has a phone app for Android and iPhone. The doctor sees the line, presses Call next, writes the visit and opens a patient's file from the phone. It also runs in a web browser and as a Windows app.",
+      a: `Yes. Curogrid has a phone app for ${PHONE_APPS}. The doctor sees the line, presses Call next, writes the visit and opens a patient's file from the phone. It also runs in any web browser, on a computer or a tablet.`,
     },
     {
       q: "Does Curogrid suggest medicines or doses?",

@@ -1,4 +1,5 @@
 import type { Speciality } from "./types";
+import { PHONE_APPS } from "@/lib/site";
 
 /**
  * Curogrid Ortho. Every list is copied from the app repo as it stood on
@@ -148,7 +149,7 @@ export const ORTHOPAEDICS: Speciality = {
     },
     {
       q: "Is there a phone app for an orthopaedic clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the injury visit with the body map, and opens a patient's file with the plaster plan on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONE_APPS}. The doctor sees the line, writes the injury visit with the body map, and opens a patient's file with the plaster plan on the phone. Curogrid also runs in any web browser, on a computer or a tablet.`,
     },
   ],
 };

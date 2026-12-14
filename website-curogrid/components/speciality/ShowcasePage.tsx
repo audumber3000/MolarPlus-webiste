@@ -18,7 +18,7 @@ import { TrustMarks } from "@/components/sections/TrustMarks";
 import { JsonLd } from "@/components/JsonLd";
 import { sharedFaqs } from "./parts";
 import { softwareApplicationSchema } from "@/lib/jsonld";
-import { SITE } from "@/lib/site";
+import { PHONE_APPS, PHONE_APPS_SHORT, SITE } from "@/lib/site";
 import { courseWords, withArticle, type Speciality } from "@/lib/specialities";
 import type { Edition } from "@/lib/editions";
 import type { Showcase, Spotlight } from "@/content/showcases";
@@ -237,7 +237,7 @@ export function ShowcasePage({ s, showcase: x, edition }: { s: Speciality; showc
               "Tokens and the waiting line",
               "Billing with UPI, cash and card",
               "WhatsApp and email appointment reminders",
-              "Phone app for Android and iPhone",
+              `Phone app for ${PHONE_APPS_SHORT}`,
             ],
           }),
           screenshot: `${SITE.url}${x.hero.web.src}`,
@@ -389,7 +389,7 @@ export function ShowcasePage({ s, showcase: x, edition }: { s: Speciality; showc
                 <p className="mb-3 text-small font-bold tracking-wider text-accent-on-dark uppercase">On the phone</p>
                 <h2 className={`max-w-[20ch] text-white ${H2}`}>Your clinic in your pocket</h2>
                 <p className="measure mt-4 text-body-lg text-teal-100">
-                  The same {edition.name === "Curogrid" ? "Curogrid" : edition.name} on Android and iPhone, for the doctor, the front desk and the owner.
+                  The same {edition.name === "Curogrid" ? "Curogrid" : edition.name} on {PHONE_APPS}, for the doctor, the front desk and the owner.
                 </p>
               </div>
               <Benefits
