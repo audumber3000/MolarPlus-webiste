@@ -75,9 +75,10 @@ export const ADDRESS_LINE = `${SITE.address.street}, ${SITE.address.city}, ${SIT
 /**
  * Store links for the download badges.
  *
- * `null` means not listed yet, and that store's badge is not shown. Paste
- * the listing's URL here and its badge goes live on every page; for the
- * App Store, every "Android" on the site also becomes "Android and iPhone".
+ * `null` means not listed yet: that store's badge still shows, and opens
+ * the free signup (Curogrid runs in the browser on every device). Paste the
+ * listing's URL here and the badge opens the store instead; for the App
+ * Store, every "Android" on the site also becomes "Android and iPhone".
  */
 export const APP_LINKS: {
   playStore: string | null;
