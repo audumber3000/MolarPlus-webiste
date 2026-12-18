@@ -41,10 +41,13 @@ export const SHOTS = {
     "patients",
     "Curogrid's patient list with age, mobile number, last visit, next visit and amount still to pay for each patient",
   ),
-  // The new home (the launcher), captured 17 December 2026 on the Derma
-  // demo clinic: marketing/screenshots/derma/phone/raw/…-02-home.png.
+  // The new home (the launcher) in plain Curogrid, no edition logo: the
+  // demo "Family Health Clinic" (general practice), captured 18 December
+  // 2026 from the Android dev build with scripts/marketing/capture_phone.py
+  // (marketing/screenshots/general/phone/raw/…-02-home.png). The owner wants
+  // plain Curogrid on the homepage and /mobile-app, not an edition.
   phoneHome: {
-    src: "/screenshots/derma/phone/home.png",
+    src: "/screenshots/general/phone/home.png",
     alt: "The Curogrid phone app's home screen: a patient search, buttons for New patient, Give token, Book and New bill, today's bookings, waiting, collected and due, and the clinic's apps as tiles",
     width: 1080,
     height: 2400,

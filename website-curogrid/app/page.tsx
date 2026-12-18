@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, Section, SectionHeader } from "@/components/ui/Section";
 import { DemoCta, TrialCta } from "@/components/Cta";
-import { ProductShot } from "@/components/mockups/ProductShot";
+import { HeroShot } from "@/components/mockups/HeroShot";
 import { PhoneShot } from "@/components/mockups/PhoneShot";
 import { HeroPhoto } from "@/components/HeroPhoto";
 import { StoreBadges } from "@/components/StoreBadges";
 import { AlsoSupported } from "@/components/sections/SpecialityGrid";
 import { SpecialityChooser } from "@/components/sections/SpecialityChooser";
-import { SpecialityPills } from "@/components/sections/SpecialityPills";
 import { PainPoints } from "@/components/sections/PainPoints";
 import { ScreenGrid } from "@/components/sections/ScreenGrid";
 import { TrustBand } from "@/components/sections/TrustBand";
@@ -31,7 +30,7 @@ import { PLANS, TRIAL_DAYS, rupees } from "@/content/pricing";
 const seo = buildMetadata({
   title: "Curogrid: Clinic Management Software & EMR for India",
   description:
-    `The backbone of your clinic: EMR, tokens, appointments, prescriptions, bills and stock in one system, set up for your speciality. From ${rupees(PLANS[0].monthly)} a month.`,
+    `The backbone of your clinic and hospital: EMR, tokens, appointments, prescriptions, bills and stock, set up for your speciality. From ${rupees(PLANS[0].monthly)} a month.`,
   path: "/",
 });
 
@@ -75,7 +74,7 @@ export default function HomePage() {
                 <span className="mb-3 block text-micro font-bold tracking-wider text-teal-300 uppercase">
                   Curogrid clinic management software and EMR
                 </span>
-                The backbone of your clinic
+                The backbone of your clinic and hospital
               </h1>
               <p className="measure mt-6 text-body-lg">
                 EMR, tokens, appointments, prescriptions, bills and stock in one system, set up for your speciality.
@@ -90,20 +89,16 @@ export default function HomePage() {
               </p>
               <StoreBadges className="mt-6" variant="compact" />
             </div>
-            <div className="mt-10 lg:max-w-[52rem]">
-              <SpecialityPills tone="dark" label="Pick your speciality" />
-            </div>
           </Container>
         </div>
         {/* The screenshot straddles the band's lower edge. */}
+        {/* Wider than the text column, so the screen reads at full size. */}
         <div className="mt-12 bg-linear-to-b from-teal-900 from-55% to-gray-0 to-55% lg:mt-16">
-          <Container>
-            <ProductShot shot={SHOTS.today} priority />
-          </Container>
+          <div className="mx-auto w-full max-w-[1440px] px-3 md:px-6 lg:px-8">
+            <HeroShot web={SHOTS.patients} phone={SHOTS.phoneHome} />
+          </div>
         </div>
       </section>
-
-      <TrustMarks />
 
       <ClientWall />
 
@@ -186,6 +181,8 @@ export default function HomePage() {
 
       <PriceCompare placement="home_price" />
       <FaqSection items={HOME_FAQS} />
+      {/* The privacy promise and the security seals close the page, just above the last ask. */}
+      <TrustMarks />
       <CtaBand placement="home_footer" />
     </>
   );

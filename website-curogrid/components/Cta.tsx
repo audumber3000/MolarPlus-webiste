@@ -26,14 +26,26 @@ export function TrialCta({ placement, tone = "light", size = "lg", label = "Star
   );
 }
 
+/** The message a demo request opens WhatsApp with. */
+const DEMO_MESSAGE = "Hi, I'd like to book a demo of Curogrid for my clinic.";
+
+/**
+ * "Book a demo" opens WhatsApp with the request already typed (the owner's
+ * call, 18 December 2026): a demo is booked in a chat, not a form. The
+ * WhatsApp icon says where it goes before the click. /book-demo stays for
+ * anyone who would rather fill in a form.
+ */
 export function DemoCta({ placement, tone = "light", size = "lg", label = "Book a demo" }: { placement: string; tone?: Tone; size?: Size; label?: string }) {
   return (
     <ButtonLink
-      href="/book-demo"
+      href={whatsappLink(DEMO_MESSAGE)}
       size={size}
       variant={tone === "dark" ? "inverse-outline" : "secondary"}
+      target="_blank"
+      rel="noopener noreferrer"
       onClick={() => track("cta_book_demo", { placement })}
     >
+      <WhatsAppIcon tone={tone === "dark" ? "current" : "brand"} />
       {label}
     </ButtonLink>
   );

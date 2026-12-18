@@ -3,8 +3,9 @@ import { Container } from "@/components/ui/Section";
 import { PRIVACY_PROMISE, TRUST_MARKS, type TrustMarkKey } from "@/content/trust";
 
 /**
- * The security and compliance seals, straight under the hero of the home
- * page and every speciality page. What each seal may say, and why some
+ * The security and compliance seals, at the end of the home page and every
+ * speciality page, just above the closing band (moved there from under the
+ * hero, 18 December 2026). What each seal may say, and why some
  * are switched off, is in content/trust.ts.
  *
  * The seals are drawn here, one design for all of them, in the brand
@@ -74,7 +75,7 @@ function Seal({ mark }: { mark: (typeof TRUST_MARKS)[number] }) {
 export function TrustMarks() {
   if (TRUST_MARKS.length === 0) return null;
   return (
-    <section aria-labelledby="trust-marks" className="border-b border-gray-200 bg-gray-0 py-10 lg:py-12">
+    <section aria-labelledby="trust-marks" className="border-t border-gray-200 bg-gray-0 py-12 lg:py-16">
       <Container>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
           <h2 id="trust-marks" className="text-small font-bold tracking-wider text-teal-700 uppercase">

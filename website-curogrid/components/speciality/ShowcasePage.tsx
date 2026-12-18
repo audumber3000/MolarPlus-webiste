@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container, Section, SectionHeader } from "@/components/ui/Section";
 import { Accordion } from "@/components/ui/Accordion";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DemoCta, TrialCta } from "@/components/Cta";
 import { ProductShot } from "@/components/mockups/ProductShot";
 import { PhoneShot } from "@/components/mockups/PhoneShot";
@@ -17,7 +16,7 @@ import { StoreBadges } from "@/components/StoreBadges";
 import { TrustMarks } from "@/components/sections/TrustMarks";
 import { JsonLd } from "@/components/JsonLd";
 import { sharedFaqs } from "./parts";
-import { softwareApplicationSchema } from "@/lib/jsonld";
+import { breadcrumbSchema, softwareApplicationSchema } from "@/lib/jsonld";
 import { SITE, PHONES } from "@/lib/site";
 import { courseWords, withArticle, type Speciality } from "@/lib/specialities";
 import type { Edition } from "@/lib/editions";
@@ -254,14 +253,16 @@ export function ShowcasePage({ s, showcase: x, edition }: { s: Speciality; showc
           </div>
         )}
         <Container className="relative">
-          <Breadcrumbs
-            trail={[
+          {/* No visible trail (the owner's call, 18 December 2026): the
+              breadcrumb stays only as structured data, for the path Google
+              shows under the result. */}
+          <JsonLd
+            data={breadcrumbSchema([
               { name: "Specialities", path: "/specialities" },
               { name: crumb, path: `/${s.slug}` },
-            ]}
-            tone="dark"
+            ])}
           />
-          <p className="mt-8 text-small font-bold tracking-wider text-accent-on-dark uppercase">{x.eyebrow}</p>
+          <p className="mt-6 text-small font-bold tracking-wider text-accent-on-dark uppercase">{x.eyebrow}</p>
           <h1 className="mt-3 max-w-[20ch] text-[2.125rem] leading-[1.1] font-extrabold tracking-tight text-white sm:text-display">
             {s.h1}
           </h1>
@@ -280,8 +281,6 @@ export function ShowcasePage({ s, showcase: x, edition }: { s: Speciality; showc
           </figure>
         </Container>
       </section>
-
-      <TrustMarks />
 
       <ProofStrip speciality={s.key} clinicWord={`${s.clinic}s`} />
 
@@ -459,6 +458,9 @@ export function ShowcasePage({ s, showcase: x, edition }: { s: Speciality; showc
           <SpecialityPills tone="light" exclude={s.slug} label={`Not ${withArticle(s.clinic)}? The other editions`} />
         </Container>
       </Section>
+
+      {/* The privacy promise and the security seals close the page, just above the last ask. */}
+      <TrustMarks />
 
       <CtaBand
         photo={edition.bandPhoto}

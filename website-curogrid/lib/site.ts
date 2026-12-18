@@ -88,10 +88,10 @@ export const APP_LINKS: {
 } = {
   // Live since November 2026 (ClinoHealth Systems, com.curogrid.app).
   playStore: "https://play.google.com/store/apps/details?id=com.curogrid.app",
-  // The owner is sending these links (18 December 2026). Checked 17 December:
-  // no App Store, Microsoft Store or Mac App Store listing for "Curogrid" yet.
+  // The owner is sending the App Store and Mac App Store links (18 December 2026).
   appStore: null,
-  windows: null,
+  // Live since December 2026: "Curogrid : Doctor & Clinic Software", sent by the owner 18 December.
+  windows: "https://apps.microsoft.com/detail/9nmj2t5p0b65",
   mac: null,
 };
 
