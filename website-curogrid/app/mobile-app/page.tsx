@@ -13,7 +13,7 @@ import { MOBILE_FAQS, MOBILE_SCREENS, MOBILE_TASKS } from "@/content/pages";
 export const metadata: Metadata = buildMetadata({
   title: IPHONE_LIVE ? "Clinic App for Doctors on Android and iPhone" : "Clinic App for Doctors on Android",
   description:
-    `The Curogrid phone app: see the waiting line, call the next patient, open a patient's file and check the day's collection. ${IPHONE_LIVE ? "Android and iPhone." : `On Android now, iPhone ${IPHONE_DATE ? `planned for ${IPHONE_DATE}` : "coming soon"}.`}`,
+    `The Curogrid phone app: the waiting line, the next patient, patient files and the day's money. ${IPHONE_LIVE ? "Android and iPhone." : `On Android now, iPhone ${IPHONE_DATE ? `planned for ${IPHONE_DATE}` : "coming soon"}.`}`,
   path: "/mobile-app",
 });
 

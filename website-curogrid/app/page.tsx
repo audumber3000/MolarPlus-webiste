@@ -67,11 +67,14 @@ export default function HomePage() {
           <HeroPhoto src="/photos/heroes/home.jpg" />
           <Container className="relative">
             <div className="max-w-3xl lg:max-w-[40rem]">
-              {/* The search term stays on the page, small, above a short headline:
-                  an ad's landing page should say what the ad said. Hospitals get
-                  "OPDs" only, because admissions and beds are not built yet. */}
-              <p className="text-micro font-bold tracking-wider text-teal-300 uppercase">Clinic management software and EMR</p>
-              <h1 className="mt-3 text-[2.25rem] leading-[1.08] font-extrabold tracking-tight text-white sm:text-display">
+              {/* Hospitals get "OPDs" only below: admissions and beds are not built yet. */}
+              {/* One h1, brand first: "Curogrid clinic management software and EMR"
+                  reads as the kicker, and tells Google that the word "curogrid" is
+                  this site's name and what it is. */}
+              <h1 className="text-[2.25rem] leading-[1.08] font-extrabold tracking-tight text-white sm:text-display">
+                <span className="mb-3 block text-micro font-bold tracking-wider text-teal-300 uppercase">
+                  Curogrid clinic management software and EMR
+                </span>
                 The backbone of your clinic
               </h1>
               <p className="measure mt-6 text-body-lg">

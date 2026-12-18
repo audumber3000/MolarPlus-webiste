@@ -20,7 +20,7 @@ export const GENERAL_SURGERY: Speciality = {
   searchTerm: "surgical clinic software",
   metaTitle: "Surgical EMR & Clinic Software in India: Curogrid Surgery",
   metaDescription:
-    `Curogrid Surgery, software for general surgeons in India: the lump, hernia or wound recorded on the first visit, a before-surgery checklist, dressings and stitches out laid out from the day of surgery. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid Surgery, the EMR for general surgeons in India: the first visit, a before-surgery checklist, dressings and stitches out laid out. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Surgery: software for surgical clinics",
   lead: "Curogrid Surgery is clinic software for general surgeons and surgical clinics in India. The first visit records the lump, hernia, piles or wound, with a before-surgery checklist. After the operation, the dressings, the stitches out and the review are laid out from the day of surgery, and each dressing visit records the wound and the stitches.",
   card: "The surgical OPD, a before-surgery checklist, dressings and stitches out laid out.",

@@ -25,7 +25,7 @@ export const GENERAL_PRACTICE: Speciality = {
   guide: "managing-heavy-walk-in-opd-family-doctor",
   metaTitle: "EMR & OPD Software for General Physicians",
   metaDescription:
-    `Curogrid for general physicians and family doctors in India: tokens for walk-ins, a check-up in a few taps, a red warning before a medicine the patient is allergic to, prescription templates, bills. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid, the EMR for general physicians in India: walk-in tokens, quick check-ups, allergy warnings, prescription templates, bills. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid for general physicians and family doctors",
   lead: "Curogrid is clinic software for general physicians and family doctors in India. Every walk-in gets a token, the check-up is a few taps, and a red warning appears before you prescribe a medicine the patient is allergic to. Prescriptions you write often are kept as templates, and the bill is paid by UPI, cash or card.",
   card: "A busy OPD: tokens, a quick check-up, an allergy warning, prescription templates.",

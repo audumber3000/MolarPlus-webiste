@@ -38,7 +38,7 @@ const [plus, pro] = PLANS;
 
 export const metadata: Metadata = buildMetadata({
   title: `${COMPETITOR} Alternative: Curogrid Compared, Price and Features`,
-  description: `Curogrid against ${COMPETITOR}, row by row: ${rupees(plus.annual)} a year against ${rupees(12000)}, every feature in both plans, ${SPECIALITIES.length} speciality editions, and where ${COMPETITOR} is ahead. Checked ${COMPETITOR_CHECKED.text}.`,
+  description: `Curogrid against ${COMPETITOR}, row by row: ${rupees(plus.annual)} a year against ${rupees(12000)}, ${SPECIALITIES.length} speciality editions, and where ${COMPETITOR} is ahead. Checked ${COMPETITOR_CHECKED.text}.`,
   path: "/healthplix-alternative",
 });
 

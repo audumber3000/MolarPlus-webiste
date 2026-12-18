@@ -27,8 +27,21 @@ const ORG_ID = `${SITE.url}/#organization`;
  *  edition page ("Curogrid Physio") is its own entity based on it. */
 const SOFTWARE_ID = `${SITE.url}/#software`;
 
-/** Social profiles and live store listings: the pages that are Curogrid's own. */
-const SAME_AS = [...SOCIAL.map((profile) => profile.href), ...Object.values(APP_LINKS).filter((href): href is string => !!href)];
+/**
+ * Social profiles, live store listings and review-site listings: pages
+ * about Curogrid and no one else. They tell Google that "curogrid" is one
+ * named thing, which a new word needs (it is otherwise read as a typo of
+ * "cure grid"). Add a listing only once its URL opens on Curogrid's page.
+ */
+const LISTING_PAGES = ["https://www.capterra.com/p/10268225/Curogrid/"];
+const SAME_AS = [
+  ...SOCIAL.map((profile) => profile.href),
+  ...Object.values(APP_LINKS).filter((href): href is string => !!href),
+  ...LISTING_PAGES,
+];
+
+/** How people type the name. Google reads these as the same site and company. */
+const OTHER_SPELLINGS = ["CuroGrid", "Curo Grid", "curogrid.com"];
 
 export function organizationSchema() {
   return {
@@ -36,7 +49,7 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE.name,
-    alternateName: "Curogrid Clinic Software",
+    alternateName: ["Curogrid Clinic Software", ...OTHER_SPELLINGS],
     legalName: SITE.legalName,
     url: SITE.url,
     logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
@@ -69,7 +82,7 @@ export function websiteSchema() {
     "@id": `${SITE.url}/#website`,
     // What Google shows as the site's name in results.
     name: SITE.name,
-    alternateName: ["Curogrid Clinic Software", "curogrid.com"],
+    alternateName: ["Curogrid Clinic Software", ...OTHER_SPELLINGS],
     url: SITE.url,
     inLanguage: "en-IN",
     publisher: { "@id": ORG_ID },

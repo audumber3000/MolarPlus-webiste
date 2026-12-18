@@ -20,7 +20,7 @@ export const ORTHOPAEDICS: Speciality = {
   searchTerm: "orthopedic clinic software",
   metaTitle: "Orthopedic EMR & Clinic Software in India: Curogrid Ortho",
   metaDescription:
-    `Curogrid Ortho, software for orthopaedic surgeons in India: the injury marked on a body map, pain score, nerves and pulses checked, the plaster's checks laid out to 6 weeks, physiotherapy in the same clinic. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid Ortho, the EMR for orthopaedic surgeons in India: the injury on a body map, nerves and pulses checked, plaster checks to 6 weeks. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Ortho: software for orthopaedic clinics",
   lead: "Curogrid Ortho is clinic software for orthopaedic surgeons and bone and joint clinics in India. The first visit records how the injury happened, marks it on a front and back body map, scores the pain, and checks the pulses, feeling and movement. A plaster's checks are laid out from the day it went on, to the day it comes off at 6 weeks, and physiotherapy runs in the same clinic.",
   card: "The injury on a body map, the plaster's checks to 6 weeks, physiotherapy alongside.",

@@ -14,7 +14,7 @@ export const PHYSIOTHERAPY: Speciality = {
   guide: "physiotherapy-patients-dropping-out-of-sessions",
   metaTitle: "Physiotherapy EMR & Clinic Software in India: Curogrid Physio",
   metaDescription:
-    `Curogrid Physio, software for physiotherapy clinics in India: pain score and body map assessment, home exercises by picture, a whole course of sessions booked at once, home visits on the phone. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid Physio, the EMR for physiotherapy clinics in India: body map assessment, home exercises by picture, whole courses booked at once. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Physio: software for physiotherapy clinics",
   lead: "Curogrid Physio is clinic software for physiotherapists and rehabilitation clinics in India. The first visit is a physiotherapy assessment, with a pain score, a body map, red flags and range of movement. Home exercises are picked by picture and printed for the patient. A whole course of sessions is booked at once, and home visits run from the phone app.",
   card: "Assessment with a body map, home exercises by picture, courses of sessions and home visits.",

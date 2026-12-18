@@ -22,7 +22,7 @@ export const OBSTETRICS_GYNAECOLOGY: Speciality = {
   guide: "antenatal-visit-schedule-clinic-management",
   metaTitle: "Gynecology EMR & Clinic Software in India: Curogrid Gynae",
   metaDescription:
-    `Curogrid Gynae, software for gynaecologists and obstetricians in India: weeks and due date from the LMP, the baby week by week, antenatal visits and scans laid out to 40 weeks, G P L A. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid Gynae, the EMR for gynaecologists in India: due date from the LMP, the baby week by week, antenatal visits and scans to 40 weeks. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Gynae: software for gynaecology and obstetrics clinics",
   lead: "Curogrid Gynae is clinic software for gynaecologists and obstetricians in India. The last period is asked once at registration, and every pregnancy's file shows the weeks, the due date, the trimester and the baby's stage. The antenatal visits and scans are laid out from the LMP to 40 weeks, and each antenatal check records the fundal height, the baby's heart rate and the urine.",
   card: "Weeks and due date from the LMP, the baby week by week, the antenatal plan to 40 weeks.",

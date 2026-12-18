@@ -21,7 +21,7 @@ export const PAEDIATRICS: Speciality = {
   guide: "growth-and-vaccination-records-pediatric-clinic",
   metaTitle: "Pediatric EMR & Clinic Software in India: Curogrid Paeds",
   metaDescription:
-    `Curogrid Paeds, software for paediatricians in India: WHO growth charts with centiles, the IAP vaccine schedule from the date of birth, syrups and drops first, milestones. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid Paeds, the EMR for paediatricians in India: WHO growth charts, the IAP vaccine schedule from birth, syrups and drops first. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Paeds: software for children's clinics",
   lead: "Curogrid Paeds is clinic software for paediatricians and child specialists in India. A child's weight, length and head are drawn on WHO growth charts with their centile. The vaccines are laid out from the date of birth on the IAP schedule, with the next one due shown on the file. Syrups and drops are offered first, and milestones are a tick.",
   card: "WHO growth charts, the vaccine schedule from birth, syrups and drops first.",

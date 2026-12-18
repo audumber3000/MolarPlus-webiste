@@ -20,7 +20,7 @@ export const DIABETOLOGY: Speciality = {
   searchTerm: "diabetes clinic software",
   metaTitle: "Diabetes EMR & Clinic Software in India: Curogrid Diabetes",
   metaDescription:
-    `Curogrid Diabetes, software for diabetologists in India: HbA1c over time against the target, home sugars and insulin doses, the yearly eye, foot and kidney checks done or due, an insulin chart printed. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid Diabetes, the EMR for diabetologists in India: HbA1c against target, home sugars and insulin, yearly eye, foot and kidney checks. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Diabetes: software for diabetes clinics",
   lead: "Curogrid Diabetes is clinic software for diabetologists and diabetes and thyroid clinics in India. Each patient's Sugar control tab draws HbA1c over time against the usual 7% target, with the latest home sugars, the insulin doses and low sugar episodes. The yearly eye, foot, kidney, lipid and ECG checks show as done or due, and the insulin chart prints for the patient.",
   card: "HbA1c over time, home sugars and insulin, the yearly checks done or due.",

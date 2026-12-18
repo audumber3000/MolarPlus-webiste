@@ -23,7 +23,7 @@ export const ENT: Speciality = {
   guide: "ent-clinic-opd-audiometry-procedures-workflow",
   metaTitle: "ENT EMR & Clinic Software in India: Curogrid ENT",
   metaDescription:
-    `Curogrid ENT, software for ENT specialists in India: the audiogram drawn from each visit with each ear's WHO grade, both ears side by side, Rinne and Weber, tonsil grade, the hearing test printed. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid ENT, the EMR for ENT specialists in India: the audiogram drawn from each visit, each ear's WHO grade, Rinne and Weber, tonsil grade. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid ENT: software for ear, nose and throat clinics",
   lead: "Curogrid ENT is clinic software for ENT specialists in India. The hearing test is entered on the visit, ear by ear, and drawn as an audiogram, with each ear's average, its WHO grade and the change since the last test. The ENT examination has both ears side by side, Rinne and Weber, the nose and tonsil grade. The hearing test prints for the patient.",
   card: "The audiogram drawn from the visit, each ear's WHO grade, both ears side by side.",

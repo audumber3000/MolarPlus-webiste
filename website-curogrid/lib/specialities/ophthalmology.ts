@@ -22,7 +22,7 @@ export const OPHTHALMOLOGY: Speciality = {
   searchTerm: "eye clinic software",
   metaTitle: "Eye EMR & Clinic Software in India: Curogrid Eye",
   metaDescription:
-    `Curogrid Eye, software for ophthalmologists and eye clinics in India: vision, glasses and eye pressure for each eye side by side, high pressure flagged, the glasses prescription printed, checks after cataract surgery. From ${rupees(PLANS[0].monthly)} a month.`,
+    `Curogrid Eye, the EMR for eye clinics in India: vision, glasses and eye pressure for each eye side by side, high pressure flagged. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Eye: software for eye clinics",
   lead: "Curogrid Eye is clinic software for ophthalmologists and eye clinics in India. The eye visit records each eye side by side: vision, the glasses power, eye pressure, the front of the eye and the retina. The patient's Eyes tab shows each eye's latest readings and flags a pressure above 21. The glasses prescription prints from the visit, and the checks after cataract surgery are laid out from the day of surgery.",
   card: "Each eye side by side, high pressure flagged, the glasses prescription printed.",
