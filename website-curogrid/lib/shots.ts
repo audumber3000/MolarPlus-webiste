@@ -41,10 +41,14 @@ export const SHOTS = {
     "patients",
     "Curogrid's patient list with age, mobile number, last visit, next visit and amount still to pay for each patient",
   ),
-  phoneHome: phone(
-    "home",
-    "The Curogrid phone app's home screen: patients waiting, money taken today, amount still to collect and takings over 14 days",
-  ),
+  // The new home (the launcher), captured 17 December 2026 on the Derma
+  // demo clinic: marketing/screenshots/derma/phone/raw/…-02-home.png.
+  phoneHome: {
+    src: "/screenshots/derma/phone/home.png",
+    alt: "The Curogrid phone app's home screen: a patient search, buttons for New patient, Give token, Book and New bill, today's bookings, waiting, collected and due, and the clinic's apps as tiles",
+    width: 1080,
+    height: 2400,
+  },
   phoneLine: phone(
     "line",
     "The doctor's line in the Curogrid phone app: tokens in order with wait times and a Call next button",
@@ -108,7 +112,7 @@ export function editionShots(word: string, name: string, { phone }: { phone: boo
         ? Object.fromEntries(
             has.map((screen) => {
               const alt = {
-                home: `The ${name} phone app's home screen, with the clinic's numbers for right now`,
+                home: `The ${name} phone app's home screen: patient search, quick buttons for a new patient, a token, a booking and a bill, today's numbers, and the clinic's apps as tiles`,
                 today: `The token line in the ${name} phone app: who is next, who is with the doctor and who is waiting`,
                 appointments: `Appointments in the ${name} phone app: a week strip with the number booked each day, and the day's bookings`,
                 bills: `Bills in the ${name} phone app: what is still to collect, today's takings, and a Collect button on each unpaid bill`,

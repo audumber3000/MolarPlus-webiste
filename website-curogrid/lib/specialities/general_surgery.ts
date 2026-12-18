@@ -1,4 +1,6 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, rupees } from "@/content/pricing";
 
 /**
  * Curogrid Surgery. Every list is copied from the app repo as it stood on
@@ -16,12 +18,13 @@ export const GENERAL_SURGERY: Speciality = {
   doctor: "general surgeon",
   madeFor: "General surgeons, surgical clinics and day-care surgery centres",
   searchTerm: "surgical clinic software",
-  metaTitle: "Surgical Clinic Software in India: Curogrid Surgery",
+  metaTitle: "Surgical EMR & Clinic Software in India: Curogrid Surgery",
   metaDescription:
-    "Curogrid Surgery, software for general surgeons in India: the lump, hernia or wound recorded on the first visit, a before-surgery checklist, dressings and stitches out laid out from the day of surgery. From ₹420 a month.",
+    `Curogrid Surgery, software for general surgeons in India: the lump, hernia or wound recorded on the first visit, a before-surgery checklist, dressings and stitches out laid out from the day of surgery. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Surgery: software for surgical clinics",
   lead: "Curogrid Surgery is clinic software for general surgeons and surgical clinics in India. The first visit records the lump, hernia, piles or wound, with a before-surgery checklist. After the operation, the dressings, the stitches out and the review are laid out from the day of surgery, and each dressing visit records the wound and the stitches.",
   card: "The surgical OPD, a before-surgery checklist, dressings and stitches out laid out.",
+  hook: "From checklist to stitches out",
   overview: {
     title: "Software for a general surgeon's clinic in India",
     body: [
@@ -147,7 +150,7 @@ export const GENERAL_SURGERY: Speciality = {
     },
     {
       q: "Is there a phone app for a surgeon?",
-      a: "Yes, for Android and iPhone. The surgeon sees the line, writes the visit and opens a patient's file with the after-surgery plan on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONES}. The surgeon sees the line, writes the visit and opens a patient's file with the after-surgery plan on the phone. Curogrid also runs in a web browser and as a Windows app.${IPHONE_SOON}`,
     },
   ],
 };

@@ -1,3 +1,5 @@
+import { PHONES } from "@/lib/site";
+import { whenLine } from "./roadmap";
 import { SHOTS, type Shot } from "@/lib/shots";
 import { SPECIALITIES } from "@/lib/specialities";
 import { OWN_WHATSAPP_ADDON, PLANS, PLAN_LIMITS, REPORTS, TRIAL_DAYS, TRIAL_PLAN, rupees } from "./pricing";
@@ -316,7 +318,7 @@ export const MORE_FEATURES: ReadonlyArray<{ name: string; body: string }> = [
   },
   {
     name: "Reminders",
-    body: `Reminders to patients go out by WhatsApp and email. On the Pro plan they go from your clinic's own WhatsApp number; on Plus that is an add-on at ${rupees(OWN_WHATSAPP_ADDON.monthly)} a month. SMS is not available yet.`,
+    body: `Reminders to patients go out by WhatsApp and email. On the Pro plan they go from your clinic's own WhatsApp number; on Plus that is an add-on at ${rupees(OWN_WHATSAPP_ADDON.monthly)} a month. SMS is not available yet.${whenLine("sms")}`,
   },
   {
     name: "Consent forms",
@@ -365,7 +367,7 @@ export const BUYING_QUESTIONS: ReadonlyArray<{ ask: string; why: string; curogri
   {
     ask: "Does it work on a phone?",
     why: "The doctor is in the consulting room and the owner is often away from the clinic.",
-    curogrid: "Yes. There is a phone app for Android and iPhone that shows the line, the files and the bills.",
+    curogrid: `Yes. There is a phone app for ${PHONES} that shows the line, the files and the bills.`,
   },
   {
     ask: "Does it record how each bill was paid?",

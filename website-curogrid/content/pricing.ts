@@ -1,3 +1,4 @@
+import { PLATFORMS } from "@/lib/site";
 /**
  * Plans and prices.
  *
@@ -10,8 +11,17 @@
  * - Two clinic plans are sold, Plus and Pro. A third, Growth, exists in
  *   the app for clinics already on it but is no longer offered, so it is
  *   not here.
- * - Annual prices are the total billed once a year (20% off twelve
- *   months), not a monthly figure.
+ * - Annual prices are the total billed once a year (at least 20% off
+ *   twelve months), not a monthly figure.
+ *
+ * Owner's decisions of 18 December 2026:
+ * - Plus is ₹399 a month and ₹3,830 a year, as plans.py charges. The
+ *   site had shown ₹420 and ₹4,032 since November; that was the error.
+ * - Pro for the year is ₹9,500 (was ₹9,590), changed in plans.py the
+ *   same day.
+ * - Hospital plans are priced by the year only: Plus ₹16,000, Pro
+ *   ₹30,000, also in plans.py (`annual`, no monthly price). Still not on
+ *   sale in the app.
  * - Every trial is a Pro trial and lasts `TRIAL_DAYS`.
  * - Hospital plans are shown in the app as coming, not sold: admitting a
  *   patient, the bed board and the discharge summary are not built.
@@ -51,8 +61,8 @@ export const PLANS: Plan[] = [
     name: "Plus",
     tagline: "Everything a solo or small clinic needs to run its day",
     popular: true,
-    monthly: 420,
-    annual: 4032,
+    monthly: 399,
+    annual: 3830,
     features: [
       "1,000 new patients a month",
       "6 staff logins",
@@ -68,7 +78,7 @@ export const PLANS: Plan[] = [
     tagline: "For a busy clinic that does not want limits",
     popular: false,
     monthly: 999,
-    annual: 9590,
+    annual: 9500,
     features: [
       "Unlimited patients",
       "12 staff logins",
@@ -115,7 +125,7 @@ export const INCLUDED_IN_EVERY_PLAN = [
   "Online booking page for patients",
   "Google Reviews",
   `${REPORTS.length} practice reports, plus staff attendance and an activity log`,
-  "Web, Android, iPhone and Windows",
+  PLATFORMS,
 ];
 
 /**
@@ -162,15 +172,22 @@ export const PLAN_COMPARISON: ReadonlyArray<{ label: string; plus: string; pro: 
   { label: "Speciality setups", plus: "All included", pro: "All included" },
 ];
 
-export type HospitalPlan = { name: string; tagline: string; monthly: number; features: string[] };
+export type HospitalPlan = {
+  name: string;
+  tagline: string;
+  /** Rupees for the whole year, before GST. Hospitals are priced by the year only. */
+  annual: number;
+  features: string[];
+};
 
-/** Planned, not sold. Shown on /hospitals so a hospital knows what is
- *  coming and what it will cost. */
+/** Planned, not sold: admitting a patient, the bed board and the discharge
+ *  summary are not built. Shown on /hospitals and /pricing so a hospital
+ *  knows what is coming and what it will cost. */
 export const HOSPITAL_PLANS: HospitalPlan[] = [
   {
     name: "Hospital Plus",
     tagline: "For a hospital of up to 15 beds",
-    monthly: 1499,
+    annual: 16000,
     features: [
       "Up to 15 beds",
       "2 wards and 1 ICU",
@@ -184,7 +201,7 @@ export const HOSPITAL_PLANS: HospitalPlan[] = [
   {
     name: "Hospital Pro",
     tagline: "For a hospital of up to 25 beds",
-    monthly: 2499,
+    annual: 30000,
     features: [
       "Up to 25 beds",
       "Unlimited wards and ICUs",
@@ -198,6 +215,11 @@ export const HOSPITAL_PLANS: HospitalPlan[] = [
     ],
   },
 ];
+
+/** How much less a plan's yearly price is than twelve months: 20 for Plus, 21 for Pro. */
+export function annualSavingPercent(plan: Plan) {
+  return Math.round((1 - plan.annual / (plan.monthly * 12)) * 100);
+}
 
 /** "₹1,499" in the Indian grouping. */
 export function rupees(amount: number) {

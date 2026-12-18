@@ -1,4 +1,6 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, rupees } from "@/content/pricing";
 import { GENERAL_COURSE } from "./types";
 
 /**
@@ -19,12 +21,13 @@ export const ENT: Speciality = {
   madeFor: "ENT specialists, ENT surgeons (otolaryngologists) and ear, nose and throat clinics",
   searchTerm: "ENT clinic software",
   guide: "ent-clinic-opd-audiometry-procedures-workflow",
-  metaTitle: "ENT Clinic Software in India: Curogrid ENT",
+  metaTitle: "ENT EMR & Clinic Software in India: Curogrid ENT",
   metaDescription:
-    "Curogrid ENT, software for ENT specialists in India: the audiogram drawn from each visit with each ear's WHO grade, both ears side by side, Rinne and Weber, tonsil grade, the hearing test printed. From ₹420 a month.",
+    `Curogrid ENT, software for ENT specialists in India: the audiogram drawn from each visit with each ear's WHO grade, both ears side by side, Rinne and Weber, tonsil grade, the hearing test printed. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid ENT: software for ear, nose and throat clinics",
   lead: "Curogrid ENT is clinic software for ENT specialists in India. The hearing test is entered on the visit, ear by ear, and drawn as an audiogram, with each ear's average, its WHO grade and the change since the last test. The ENT examination has both ears side by side, Rinne and Weber, the nose and tonsil grade. The hearing test prints for the patient.",
   card: "The audiogram drawn from the visit, each ear's WHO grade, both ears side by side.",
+  hook: "Audiogram, ear by ear",
   overview: {
     title: "Software for an ear, nose and throat clinic in India",
     body: [
@@ -187,7 +190,7 @@ export const ENT: Speciality = {
     },
     {
       q: "Is there a phone app for an ENT clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the visit and opens a patient's Hearing tab on the phone, with the same ear and nose directions on the prescription. It also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONES}. The doctor sees the line, writes the visit and opens a patient's Hearing tab on the phone, with the same ear and nose directions on the prescription. It also runs in a web browser and as a Windows app.${IPHONE_SOON}`,
     },
   ],
 };

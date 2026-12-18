@@ -7,6 +7,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { buildMetadata } from "@/lib/seo";
 import { HOSPITAL_FAQS, HOSPITAL_STATUS } from "@/content/pages";
 import { HOSPITAL_PLANS, rupees } from "@/content/pricing";
+import { HospitalPlanCards } from "@/components/sections/HospitalPlanCards";
 
 /**
  * A holding page, and an honest one. The app shows hospital plans as
@@ -70,28 +71,9 @@ export default function HospitalsPage() {
         <Container>
           <SectionHeader
             title="What will Curogrid cost for a hospital?"
-            intro={`The planned prices are ${HOSPITAL_PLANS.map((plan) => `${rupees(plan.monthly)} a month ${plan.tagline.toLowerCase().replace("for a hospital of", "for")}`).join(" and ")}. These plans are not on sale yet. A hospital will be priced on beds and staff, however many patients walk in.`}
+            intro={`The planned prices are ${HOSPITAL_PLANS.map((plan) => `${rupees(plan.annual)} a year ${plan.tagline.toLowerCase().replace("for a hospital of", "for")}`).join(" and ")}. These plans are not on sale yet. A hospital will be priced on beds and staff, however many patients walk in.`}
           />
-          <div className="grid gap-6 md:grid-cols-2">
-            {HOSPITAL_PLANS.map((plan) => (
-              <div key={plan.name} className="rounded-md border border-gray-200 bg-gray-0 p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-h3">{plan.name}</h3>
-                  <span className="rounded-xs bg-gray-100 px-2 py-1 text-micro font-bold tracking-wider text-gray-600 uppercase">Not on sale yet</span>
-                </div>
-                <p className="mt-2 text-body text-gray-600">{plan.tagline}</p>
-                <p className="mt-6" data-numeric>
-                  <span className="text-[2.5rem] leading-none font-extrabold tracking-tight text-gray-900">{rupees(plan.monthly)}</span>
-                  <span className="text-body text-gray-600"> a month, planned</span>
-                </p>
-                <ul className="mt-6 space-y-2.5 border-t border-gray-200 pt-6 text-body text-gray-800">
-                  {plan.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <HospitalPlanCards />
         </Container>
       </Section>
 

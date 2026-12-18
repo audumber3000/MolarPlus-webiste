@@ -36,7 +36,13 @@ export function ContactForm({
     event.preventDefault();
     setStatus("sending");
 
-    const data = { ...Object.fromEntries(new FormData(event.currentTarget)), topic };
+    const data = {
+      ...Object.fromEntries(new FormData(event.currentTarget)),
+      topic: topic ?? "contact",
+      page: window.location.pathname,
+      // Google's ad-click cookie (lib/ads.ts): tells the team the lead came from an ad.
+      fromAd: /(?:^|;\s*)_gcl_(?:aw|gb)=/.test(document.cookie),
+    };
 
     try {
       const res = await fetch("/api/contact", {
@@ -71,6 +77,11 @@ export function ContactForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">
+      {/* Left empty by people, who never see it; bots fill it (app/api/contact). */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={LABEL}>Your name</label>

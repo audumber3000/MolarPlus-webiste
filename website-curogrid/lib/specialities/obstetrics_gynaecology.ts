@@ -1,4 +1,6 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, rupees } from "@/content/pricing";
 
 /**
  * Curogrid Gynae. Re-checked against the app repo on 17 October 2026:
@@ -18,12 +20,13 @@ export const OBSTETRICS_GYNAECOLOGY: Speciality = {
   madeFor: "Gynaecologists (gynecologists), obstetricians, obgyn and women's health clinics",
   searchTerm: "gynecology clinic software",
   guide: "antenatal-visit-schedule-clinic-management",
-  metaTitle: "Gynecology Clinic Software in India: Curogrid Gynae",
+  metaTitle: "Gynecology EMR & Clinic Software in India: Curogrid Gynae",
   metaDescription:
-    "Curogrid Gynae, software for gynaecologists and obstetricians in India: weeks and due date from the LMP, the baby week by week, antenatal visits and scans laid out to 40 weeks, G P L A. From ₹420 a month.",
+    `Curogrid Gynae, software for gynaecologists and obstetricians in India: weeks and due date from the LMP, the baby week by week, antenatal visits and scans laid out to 40 weeks, G P L A. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Gynae: software for gynaecology and obstetrics clinics",
   lead: "Curogrid Gynae is clinic software for gynaecologists and obstetricians in India. The last period is asked once at registration, and every pregnancy's file shows the weeks, the due date, the trimester and the baby's stage. The antenatal visits and scans are laid out from the LMP to 40 weeks, and each antenatal check records the fundal height, the baby's heart rate and the urine.",
   card: "Weeks and due date from the LMP, the baby week by week, the antenatal plan to 40 weeks.",
+  hook: "Pregnancy dated from the LMP",
   overview: {
     title: "Software for a gynaecology and obstetrics clinic in India",
     body: [
@@ -201,7 +204,7 @@ export const OBSTETRICS_GYNAECOLOGY: Speciality = {
     },
     {
       q: "Is there a phone app for the doctor?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the visit and opens a patient's Pregnancy tab, with the weeks, the due date and the baby's stage, on the phone.",
+      a: `Yes, for ${PHONES}. The doctor sees the line, writes the visit and opens a patient's Pregnancy tab, with the weeks, the due date and the baby's stage, on the phone.${IPHONE_SOON}`,
     },
   ],
 };

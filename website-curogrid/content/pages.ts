@@ -1,6 +1,6 @@
 import { SHOTS, type Shot } from "@/lib/shots";
 import type { IconName } from "@/components/icons/CuroIcon";
-import { APP_LINKS, SITE } from "@/lib/site";
+import { APP_LINKS, IPHONE_LIVE, IPHONE_SOON, PLATFORMS, SITE } from "@/lib/site";
 import { SPECIALITIES } from "@/lib/specialities";
 import { HOSPITAL_PLANS, PLANS, TRIAL_DAYS, TRIAL_PLAN, rupees } from "./pricing";
 
@@ -29,20 +29,20 @@ export const STORE_NOTE =
   APP_LINKS.playStore && APP_LINKS.appStore
     ? ""
     : APP_LINKS.playStore
-      ? " The Android app is on Google Play. The iPhone app is not in the App Store yet."
+      ? ` The Android app is on Google Play.${IPHONE_SOON}`
       : " The apps are being listed on Google Play and the App Store, and are not in the stores yet.";
 
 /** The one-paragraph answer to "what is Curogrid?". 40 to 60 words, and
  *  it stands alone when quoted. */
 export const DEFINITION =
-  "Curogrid is clinic management software for clinics in India. It runs the clinic's day on one system: tokens and the waiting line, appointments, patient files, prescriptions, tests, bills and stock. It works in a web browser and on a phone app, and it sets itself up for the clinic's speciality.";
+  "Curogrid is clinic management software and an EMR (electronic medical record) for clinics in India. It runs the clinic's day on one system: tokens and the waiting line, appointments, patient files, prescriptions, tests, bills and stock. It works in a web browser and on a phone app, and it sets itself up for the clinic's speciality.";
 
 /** The homepage's table of plain facts. */
 export const KEY_FACTS: ReadonlyArray<{ term: string; detail: string }> = [
   { term: "What it is", detail: "Clinic management software" },
   { term: "Made for", detail: "Clinics in India, from one doctor to several branches" },
   { term: "Made by", detail: `${SITE.parent}, Pune, the company behind MolarPlus` },
-  { term: "Runs on", detail: "Web browser, Android, iPhone and Windows" },
+  { term: "Runs on", detail: PLATFORMS },
   { term: "Specialities", detail: `${SPECIALITY_COUNT}, each with its own setup` },
   { term: "Price", detail: `${rupees(PLANS[0].monthly)} or ${rupees(PLANS[1].monthly)} a month for the whole clinic, before GST` },
   { term: "Free trial", detail: `${TRIAL_DAYS} days of the ${TRIAL_PLAN} plan` },
@@ -55,7 +55,7 @@ export const MOBILE_SCREENS: ReadonlyArray<{ shot: Shot; title: string; body: st
   {
     shot: SHOTS.phoneHome,
     title: "Home",
-    body: "Waiting now, taken today, seen today and still to collect. Below them, money taken over the last 14 days and anything that needs you, such as a bill unpaid for over 30 days.",
+    body: "Find any patient, and give a token, book, add a patient or raise a bill in one tap. Below, today's bookings, waiting, collected and due, then every part of the clinic as an app.",
   },
   {
     shot: SHOTS.phoneLine,
@@ -94,7 +94,7 @@ export const MOBILE_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: "Which phones does it work on?",
-    a: `The Curogrid phone app is made for Android phones and iPhones.${STORE_NOTE} Curogrid also runs in a web browser on any computer or tablet.`,
+    a: `The Curogrid phone app is made for ${IPHONE_LIVE ? "Android phones and iPhones" : "Android phones"}.${STORE_NOTE} Curogrid also runs in a web browser on any computer or tablet.`,
   },
   {
     q: "Can the doctor write a prescription on the phone?",
@@ -143,7 +143,7 @@ export const HOSPITAL_FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: "What will Curogrid cost for a hospital?",
-    a: `The planned prices are ${rupees(hospitalPlus.monthly)} a month for a hospital of up to 15 beds and ${rupees(hospitalPro.monthly)} a month for up to 25 beds. These plans are not on sale yet, and the prices may change before they are.`,
+    a: `The planned prices are ${rupees(hospitalPlus.annual)} a year for a hospital of up to 15 beds and ${rupees(hospitalPro.annual)} a year for up to 25 beds, before GST. These plans are not on sale yet, and the prices may change before they are.`,
   },
   {
     q: "When will the inpatient side be ready?",

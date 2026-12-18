@@ -1,5 +1,8 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, PLAN_LIMITS, rupees } from "@/content/pricing";
 import { GENERAL_COURSE } from "./types";
+import { whenLine } from "@/content/roadmap";
 
 /**
  * Curogrid for general practice. Re-checked against the app repo on
@@ -20,12 +23,13 @@ export const GENERAL_PRACTICE: Speciality = {
   madeFor: "General physicians, general practitioners, family doctors and GP clinics",
   searchTerm: "OPD software for a general physician",
   guide: "managing-heavy-walk-in-opd-family-doctor",
-  metaTitle: "Clinic & OPD Software for General Physicians",
+  metaTitle: "EMR & OPD Software for General Physicians",
   metaDescription:
-    "Curogrid for general physicians and family doctors in India: tokens for walk-ins, a check-up in a few taps, a red warning before a medicine the patient is allergic to, prescription templates, bills. From ₹420 a month.",
+    `Curogrid for general physicians and family doctors in India: tokens for walk-ins, a check-up in a few taps, a red warning before a medicine the patient is allergic to, prescription templates, bills. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid for general physicians and family doctors",
   lead: "Curogrid is clinic software for general physicians and family doctors in India. Every walk-in gets a token, the check-up is a few taps, and a red warning appears before you prescribe a medicine the patient is allergic to. Prescriptions you write often are kept as templates, and the bill is paid by UPI, cash or card.",
   card: "A busy OPD: tokens, a quick check-up, an allergy warning, prescription templates.",
+  hook: "Tokens and quick prescriptions",
   overview: {
     title: "Software for a general physician's clinic in India",
     body: [
@@ -176,7 +180,7 @@ export const GENERAL_PRACTICE: Speciality = {
     },
     {
       q: "Is Curogrid suitable for a single-doctor clinic?",
-      a: "Yes. The Plus plan at ₹420 a month is made for a solo or small clinic. It includes 6 staff logins, so the doctor, the compounder and the receptionist each sign in as themselves.",
+      a: `Yes. The Plus plan at ${rupees(PLANS[0].monthly)} a month is made for a solo or small clinic. It includes ${PLAN_LIMITS.plus.staff} staff logins, so the doctor, the compounder and the receptionist each sign in as themselves.`,
     },
     {
       q: "My patients do not book. They walk in. Does it still work?",
@@ -196,7 +200,7 @@ export const GENERAL_PRACTICE: Speciality = {
     },
     {
       q: "Can I use it on my phone?",
-      a: "Yes. Curogrid has a phone app for Android and iPhone. The doctor sees the line, presses Call next, writes the visit and opens a patient's file from the phone. It also runs in a web browser and as a Windows app.",
+      a: `Yes. Curogrid has a phone app for ${PHONES}. The doctor sees the line, presses Call next, writes the visit and opens a patient's file from the phone. It also runs in a web browser and as a Windows app.${IPHONE_SOON}`,
     },
     {
       q: "Does Curogrid suggest medicines or doses?",
@@ -204,7 +208,7 @@ export const GENERAL_PRACTICE: Speciality = {
     },
     {
       q: "Does it do video teleconsultation?",
-      a: "No. Teleconsultation is one of the 16 starter services, at a starter price of ₹300, so the visit can be recorded and billed. Curogrid has no built-in video call.",
+      a: `No. Teleconsultation is one of the 16 starter services, at a starter price of ₹300, so the visit can be recorded and billed. Curogrid has no built-in video call.${whenLine("video")}`,
     },
     {
       q: "Can I bring my old patient list into Curogrid?",

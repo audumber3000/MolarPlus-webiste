@@ -1,5 +1,6 @@
 import type { LegalSection } from "@/components/LegalDoc";
 import { ADDRESS_LINE, SITE } from "@/lib/site";
+import { ADS_ID } from "@/lib/ads";
 import { PLANS, TRIAL_DAYS, TRIAL_PLAN, rupees } from "./pricing";
 
 /**
@@ -80,8 +81,9 @@ export const PRIVACY: LegalSection[] = [
       "Messaging providers, to send WhatsApp and email reminders a clinic chooses to send.",
       "A payment processor, to collect subscription payments from clinics. We do not store card numbers.",
       "An analytics provider, for this website.",
+      ...(ADS_ID ? ["Google, to measure which of our search ads lead to a demo request, a call or a new clinic. It receives no patient records."] : []),
     ],
-    after: ["We disclose information when the law requires it. We do not share patient records with advertisers, insurers or anyone else."],
+    after: ["We disclose information when the law requires it. We do not sell patient records, and we do not share them with pharmaceutical companies, advertisers, insurers or anyone else."],
   },
   {
     heading: "Where it is kept, and for how long",
@@ -239,8 +241,11 @@ export const REFUNDS: LegalSection[] = [
 /**
  * Written from what this site loads: PostHog analytics (only when
  * NEXT_PUBLIC_POSTHOG_KEY is set, default persistence, so a first-party
- * cookie plus local storage) and no advertising tags. If an ads or other
- * analytics script is added, change "This website" with it.
+ * cookie plus local storage) and, only when NEXT_PUBLIC_GOOGLE_ADS_ID is
+ * set, the Google Ads conversion tag (components/GoogleAds.tsx, with ad
+ * personalisation off). The Google lines below switch on and off with that
+ * tag, so the policy always says what the site actually loads. If another
+ * script is added, change "This website" with it.
  */
 export const COOKIES: LegalSection[] = [
   {
@@ -252,11 +257,20 @@ export const COOKIES: LegalSection[] = [
   },
   {
     heading: "This website",
-    paragraphs: ["This website uses one kind of cookie:"],
+    paragraphs: [ADS_ID ? "This website uses two kinds of cookie:" : "This website uses one kind of cookie:"],
     list: [
       "Analytics (PostHog): a first-party cookie and browser storage that count visits and show which pages and buttons are used, so we can improve the site. Anything typed into a form is masked. It is not used for advertising.",
+      ...(ADS_ID
+        ? [
+            "Ad measurement (Google Ads): when you arrive from one of our Google ads, a cookie notes that click, so we can see whether it led to a demo request, a call or a new clinic. It is used to measure our own ads, not to show you ads elsewhere, and ad personalisation is switched off.",
+          ]
+        : []),
     ],
-    after: ["This website does not use advertising or cross-site tracking cookies."],
+    after: [
+      ADS_ID
+        ? "This website does not use remarketing or ad personalisation cookies."
+        : "This website does not use advertising or cross-site tracking cookies.",
+    ],
   },
   {
     heading: "The Curogrid software",
@@ -266,7 +280,11 @@ export const COOKIES: LegalSection[] = [
       "Security, such as protecting forms from being submitted by another site.",
       "Remembering settings you choose, such as language or layout.",
     ],
-    after: ["There are no advertising cookies in the software, and none on any screen that shows patient information."],
+    after: [
+      ADS_ID
+        ? "The software loads no advertising tag, with one exception: when a new clinic signs up after clicking one of our Google ads, the signup screen tells Google that the click led to a signup. That screen shows no patient information, and no other screen loads anything from Google."
+        : "There are no advertising cookies in the software, and none on any screen that shows patient information.",
+    ],
   },
   {
     heading: "Third parties",

@@ -1,4 +1,6 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, rupees } from "@/content/pricing";
 
 /**
  * Curogrid Ortho. Every list is copied from the app repo as it stood on
@@ -16,12 +18,13 @@ export const ORTHOPAEDICS: Speciality = {
   doctor: "orthopaedic surgeon",
   madeFor: "Orthopaedic surgeons (orthopedic doctors), bone and joint clinics and fracture clinics",
   searchTerm: "orthopedic clinic software",
-  metaTitle: "Orthopedic Clinic Software in India: Curogrid Ortho",
+  metaTitle: "Orthopedic EMR & Clinic Software in India: Curogrid Ortho",
   metaDescription:
-    "Curogrid Ortho, software for orthopaedic surgeons in India: the injury marked on a body map, pain score, nerves and pulses checked, the plaster's checks laid out to 6 weeks, physiotherapy in the same clinic. From ₹420 a month.",
+    `Curogrid Ortho, software for orthopaedic surgeons in India: the injury marked on a body map, pain score, nerves and pulses checked, the plaster's checks laid out to 6 weeks, physiotherapy in the same clinic. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Ortho: software for orthopaedic clinics",
   lead: "Curogrid Ortho is clinic software for orthopaedic surgeons and bone and joint clinics in India. The first visit records how the injury happened, marks it on a front and back body map, scores the pain, and checks the pulses, feeling and movement. A plaster's checks are laid out from the day it went on, to the day it comes off at 6 weeks, and physiotherapy runs in the same clinic.",
   card: "The injury on a body map, the plaster's checks to 6 weeks, physiotherapy alongside.",
+  hook: "Body map and plaster checks",
   overview: {
     title: "Software for an orthopaedic clinic in India",
     body: [
@@ -148,7 +151,7 @@ export const ORTHOPAEDICS: Speciality = {
     },
     {
       q: "Is there a phone app for an orthopaedic clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the injury visit with the body map, and opens a patient's file with the plaster plan on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONES}. The doctor sees the line, writes the injury visit with the body map, and opens a patient's file with the plaster plan on the phone. Curogrid also runs in a web browser and as a Windows app.${IPHONE_SOON}`,
     },
   ],
 };

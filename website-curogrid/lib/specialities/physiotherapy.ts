@@ -1,4 +1,6 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, PLAN_LIMITS, TRIAL_DAYS, TRIAL_PLAN, rupees } from "@/content/pricing";
 
 export const PHYSIOTHERAPY: Speciality = {
   slug: "physiotherapy-clinic-management-software",
@@ -10,12 +12,13 @@ export const PHYSIOTHERAPY: Speciality = {
   madeFor: "Physiotherapists, physical therapists and rehabilitation clinics",
   searchTerm: "physiotherapy clinic software",
   guide: "physiotherapy-patients-dropping-out-of-sessions",
-  metaTitle: "Physiotherapy Clinic Software in India: Curogrid Physio",
+  metaTitle: "Physiotherapy EMR & Clinic Software in India: Curogrid Physio",
   metaDescription:
-    "Curogrid Physio, software for physiotherapy clinics in India: pain score and body map assessment, home exercises by picture, a whole course of sessions booked at once, home visits on the phone. From ₹420 a month.",
+    `Curogrid Physio, software for physiotherapy clinics in India: pain score and body map assessment, home exercises by picture, a whole course of sessions booked at once, home visits on the phone. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Physio: software for physiotherapy clinics",
   lead: "Curogrid Physio is clinic software for physiotherapists and rehabilitation clinics in India. The first visit is a physiotherapy assessment, with a pain score, a body map, red flags and range of movement. Home exercises are picked by picture and printed for the patient. A whole course of sessions is booked at once, and home visits run from the phone app.",
   card: "Assessment with a body map, home exercises by picture, courses of sessions and home visits.",
+  hook: "Body map and home exercises",
   overview: {
     title: "Software for a physiotherapy and rehabilitation clinic in India",
     body: [
@@ -174,11 +177,11 @@ export const PHYSIOTHERAPY: Speciality = {
     },
     {
       q: "Is Curogrid Physio suitable for a solo physiotherapist?",
-      a: "Yes. The Plus plan at ₹420 a month, before GST, is for the whole clinic and includes 6 staff logins. Pro is ₹999 a month. Every clinic starts with 5 days of Pro, free.",
+      a: `Yes. The Plus plan at ${rupees(PLANS[0].monthly)} a month, before GST, is for the whole clinic and includes ${PLAN_LIMITS.plus.staff} staff logins. Pro is ${rupees(PLANS[1].monthly)} a month. Every clinic starts with ${TRIAL_DAYS} days of ${TRIAL_PLAN}, free.`,
     },
     {
       q: "Is there a phone app for a physiotherapy clinic?",
-      a: "Yes, for Android and iPhone. The physiotherapist sees the day's sessions, writes the assessment or session note with the body map and home exercises, and takes payment. A patient's file on the phone shows the same Sessions card. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONES}. The physiotherapist sees the day's sessions, writes the assessment or session note with the body map and home exercises, and takes payment. A patient's file on the phone shows the same Sessions card. Curogrid also runs in a web browser and as a Windows app.${IPHONE_SOON}`,
     },
   ],
 };

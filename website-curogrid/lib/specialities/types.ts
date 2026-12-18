@@ -39,6 +39,8 @@ export type Speciality = {
   lead: string;
   /** One line for the homepage grid and the index. */
   card: string;
+  /** Four or five words for the homepage's speciality cards, taken from `card`. */
+  hook: string;
   /** What the page is about, in the words this doctor searches with. */
   overview: { title: string; body: ReadonlyArray<string> };
   /** Three things that are true of this speciality and no other. */

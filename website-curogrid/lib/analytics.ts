@@ -22,11 +22,14 @@
  *    name; the prefix is added in one place, here.
  */
 
+import { adsConversion, type AdsConversion } from "./ads";
+
 export type AnalyticsEvent =
   | "cta_start_trial"
   | "cta_login"
   | "cta_whatsapp"
   | "cta_book_demo"
+  | "cta_call"
   | "pricing_plan_selected"
   | "faq_opened"
   | "contact_form_submitted"
@@ -80,6 +83,16 @@ function dispatch(event: AnalyticsEvent, props?: Props) {
   client.capture(name, props);
 }
 
+/**
+ * The events that are also a Google Ads conversion (lib/ads.ts). Calls and
+ * WhatsApp chats are counted by components/GoogleAds.tsx instead, from any
+ * link on the page, so they are not listed here.
+ */
+const ADS_CONVERSIONS: Partial<Record<AnalyticsEvent, AdsConversion>> = {
+  cta_start_trial: "trial_click",
+  contact_form_submitted: "demo_request",
+};
+
 /** Fail-safe: analytics must never break a page render. */
 export function track(event: AnalyticsEvent, props?: Props) {
   try {
@@ -87,6 +100,8 @@ export function track(event: AnalyticsEvent, props?: Props) {
   } catch {
     /* swallow */
   }
+  const conversion = ADS_CONVERSIONS[event];
+  if (conversion) adsConversion(conversion);
 }
 
 /** A client-side route change. Pageviews are captured manually because

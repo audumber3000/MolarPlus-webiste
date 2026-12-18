@@ -1,3 +1,4 @@
+import { PHONES } from "./site";
 import { SPECIALITIES } from "./specialities";
 import { FEATURE_PAGES } from "@/content/features";
 import { getAllPosts } from "./blog";
@@ -31,8 +32,9 @@ export function getRouteGroups(): RouteGroup[] {
       routes: [
         { path: "/", label: "Home", summary: "What Curogrid is and who it is for.", priority: 1, facts: true },
         { path: "/pricing", label: "Pricing", summary: "The two plans, their limits and the free trial.", priority: 0.9, facts: true },
-        { path: "/mobile-app", label: "Mobile app", summary: "The phone app for Android and iPhone.", priority: 0.7 },
+        { path: "/mobile-app", label: "Mobile app", summary: `The phone app for ${PHONES}.`, priority: 0.7 },
         { path: "/hospitals", label: "For hospitals", summary: "What works for a hospital today and what is being built.", priority: 0.5 },
+        { path: "/healthplix-alternative", label: "Curogrid or HealthPlix", summary: "An honest comparison, row by row, with where each is ahead.", priority: 0.8 },
       ],
     },
     {

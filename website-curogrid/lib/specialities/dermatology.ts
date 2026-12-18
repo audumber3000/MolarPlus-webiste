@@ -1,4 +1,5 @@
 import type { Speciality } from "./types";
+import { PLANS, rupees } from "@/content/pricing";
 
 /**
  * Curogrid Derma. Re-checked against the app repo on 17 October 2026:
@@ -19,12 +20,13 @@ export const DERMATOLOGY: Speciality = {
   madeFor: "Dermatologists, skin specialists, and skin, hair and aesthetic clinics",
   searchTerm: "skin clinic software",
   guide: "laser-peel-session-packages-skin-clinic",
-  metaTitle: "Dermatology & Skin Clinic Software: Curogrid Derma",
+  metaTitle: "Dermatology EMR & Skin Clinic Software: Curogrid Derma",
   metaDescription:
-    "Curogrid Derma, software for dermatologists and skin and hair clinics in India: before and after photos side by side at standard angles, acne grade, Norwood and Fitzpatrick, laser and peel settings, sessions as a course. From ₹420 a month.",
+    `Curogrid Derma, software for dermatologists and skin and hair clinics in India: before and after photos side by side at standard angles, acne grade, Norwood and Fitzpatrick, laser and peel settings, sessions as a course. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Derma: software for skin and hair clinics",
   lead: "Curogrid Derma is clinic software for dermatologists and skin and hair clinics in India. Photos are taken at six standard angles, each with a guide picture, and any two dates are shown side by side. The skin visit has acne grade, Fitzpatrick skin type and the Norwood and Ludwig stages, and each laser, peel or PRP session keeps its settings. Sessions are booked as a course.",
   card: "Before and after photos side by side, acne and hair loss grades, laser and peel settings.",
+  hook: "Before and after photos",
   overview: {
     title: "Software for a dermatology, skin and hair clinic in India",
     body: [

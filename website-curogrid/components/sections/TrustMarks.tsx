@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Section";
-import { TRUST_MARKS, type TrustMarkKey } from "@/content/trust";
+import { PRIVACY_PROMISE, TRUST_MARKS, type TrustMarkKey } from "@/content/trust";
 
 /**
  * The security and compliance seals, straight under the hero of the home
@@ -84,7 +84,8 @@ export function TrustMarks() {
             How your records are protected
           </Link>
         </div>
-        <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-4 max-w-[46rem] text-[1.125rem] leading-snug font-bold tracking-tight text-gray-900 sm:text-[1.375rem]">{PRIVACY_PROMISE}</p>
+        <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_MARKS.map((mark) => (
             <li key={mark.key} className="flex items-center gap-4">
               <Seal mark={mark} />

@@ -45,6 +45,11 @@ key file in `public/` (a 32-character name ending `.txt`) proves ownership; do n
 | `content/showcases/` | Each speciality page's own sections: its screens, its clinic flow, its rules in India. |
 | `lib/editions.ts` | Each speciality's edition of Curogrid: its logo and colour. |
 | `design/tokens.css` | The app's design tokens, copied from the app repo. Never type a hex. |
+| `content/proof.ts` | Real clinics, real testimonials (with consent) and the headline numbers. Samples for `npm run dev` are in `proof.sample.ts` and never reach a build. |
+| `content/compare.ts` | Curogrid beside HealthPlix, for `/healthplix-alternative` and the price block. **Read its header before changing a row**: every competitor fact is dated and sourced. |
+| `content/roadmap.ts` | What Curogrid does not do yet, why, and the target quarter (owner only). Every "not yet" answer reads from it. |
+| `lib/ads.ts`, `components/GoogleAds.tsx` | Google Ads conversion tracking. Off until the env values in `ADS.md` are set. |
+| `ADS.md` | Setting up and running the Google search ads: conversions, env values, campaign, keywords, ad text. |
 
 ## Specialities
 

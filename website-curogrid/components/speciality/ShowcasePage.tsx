@@ -18,7 +18,7 @@ import { TrustMarks } from "@/components/sections/TrustMarks";
 import { JsonLd } from "@/components/JsonLd";
 import { sharedFaqs } from "./parts";
 import { softwareApplicationSchema } from "@/lib/jsonld";
-import { SITE } from "@/lib/site";
+import { SITE, PHONES } from "@/lib/site";
 import { courseWords, withArticle, type Speciality } from "@/lib/specialities";
 import type { Edition } from "@/lib/editions";
 import type { Showcase, Spotlight } from "@/content/showcases";
@@ -237,7 +237,7 @@ export function ShowcasePage({ s, showcase: x, edition }: { s: Speciality; showc
               "Tokens and the waiting line",
               "Billing with UPI, cash and card",
               "WhatsApp and email appointment reminders",
-              "Phone app for Android and iPhone",
+              `Phone app for ${PHONES}`,
             ],
           }),
           screenshot: `${SITE.url}${x.hero.web.src}`,
@@ -271,9 +271,9 @@ export function ShowcasePage({ s, showcase: x, edition }: { s: Speciality; showc
             <DemoCta placement={`speciality_hero_${s.key}`} tone="dark" />
           </div>
           <p className="mt-4 text-small text-teal-200" data-numeric>
-            From {rupees(plus.monthly)} a month for the whole clinic. {TRIAL_DAYS} days free.
+            From {rupees(plus.monthly)} a month for the whole clinic. {TRIAL_DAYS} days free, no card needed.
           </p>
-          <StoreBadges className="mt-6" />
+          <StoreBadges className="mt-6" variant="compact" />
           <figure className="mt-12 pb-10 lg:mt-16 lg:pb-16">
             <Picture shot={x.hero.web} phone={x.hero.phone} priority />
             <figcaption className="sr-only">{x.hero.caption}</figcaption>
@@ -389,7 +389,7 @@ export function ShowcasePage({ s, showcase: x, edition }: { s: Speciality; showc
                 <p className="mb-3 text-small font-bold tracking-wider text-accent-on-dark uppercase">On the phone</p>
                 <h2 className={`max-w-[20ch] text-white ${H2}`}>Your clinic in your pocket</h2>
                 <p className="measure mt-4 text-body-lg text-teal-100">
-                  The same {edition.name === "Curogrid" ? "Curogrid" : edition.name} on Android and iPhone, for the doctor, the front desk and the owner.
+                  The same {edition.name === "Curogrid" ? "Curogrid" : edition.name} on {PHONES}, for the doctor, the front desk and the owner.
                 </p>
               </div>
               <Benefits

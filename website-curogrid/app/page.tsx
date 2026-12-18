@@ -15,23 +15,23 @@ import { TrustBand } from "@/components/sections/TrustBand";
 import { TrustMarks } from "@/components/sections/TrustMarks";
 import { ClientWall } from "@/components/sections/ClientWall";
 import { Testimonials } from "@/components/sections/Proof";
-import { PriceStrip } from "@/components/sections/PriceStrip";
+import { PriceCompare } from "@/components/sections/PriceCompare";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { softwareApplicationSchema } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
 import { SHOTS } from "@/lib/shots";
-import { APP_LINKS, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { HOME_FAQS } from "@/content/faq";
 import { FEATURE_PAGES } from "@/content/features";
-import { DEFINITION, SPECIALITY_COUNT } from "@/content/pages";
+import { SPECIALITY_COUNT } from "@/content/pages";
 import { PLANS, TRIAL_DAYS, rupees } from "@/content/pricing";
 
 const seo = buildMetadata({
-  title: "Curogrid: Clinic Management Software for Indian Clinics",
+  title: "Curogrid: Clinic Management Software & EMR for India",
   description:
-    "Curogrid runs your clinic's tokens, appointments, patient files and bills, and sets itself up for your speciality. Web and phone. From ₹420 a month.",
+    `The backbone of your clinic: EMR, tokens, appointments, prescriptions, bills and stock in one system, set up for your speciality. From ${rupees(PLANS[0].monthly)} a month.`,
   path: "/",
 });
 
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   // Brand first: a search for "curogrid" should find this page, and a new
   // name needs the help (Google otherwise reads it as "Curogram").
   // The layout's title template would append the brand a second time.
-  title: { absolute: "Curogrid: Clinic Management Software for Indian Clinics" },
+  title: { absolute: "Curogrid: Clinic Management Software & EMR for India" },
   // Tells an AI assistant where the whole site is as plain Markdown.
   alternates: { ...seo.alternates, types: { "text/markdown": `${SITE.url}/llms-full.txt` } },
 };
@@ -48,7 +48,9 @@ export const metadata: Metadata = {
 /**
  * The homepage tells one story, in this order: pick your kind of clinic,
  * what goes wrong in a clinic's day and what Curogrid does about it, the
- * four screens that run the day, who makes it, the phone, the price.
+ * four screens that run the day, who makes it, the phone, and the price
+ * beside a well-known EMR. The proof (numbers, clinics, doctors' words)
+ * comes straight after the hero, because an ad visitor decides fast.
  * The long facts (the facts table, the day-one comparison, the full plan
  * cards) live on /about, /specialities and /pricing.
  */
@@ -65,18 +67,25 @@ export default function HomePage() {
           <HeroPhoto src="/photos/heroes/home.jpg" />
           <Container className="relative">
             <div className="max-w-3xl lg:max-w-[40rem]">
-              <h1 className="text-[2.25rem] leading-[1.08] font-extrabold tracking-tight text-white sm:text-display">
-                Clinic management software that is ready for your speciality on day one
+              {/* The search term stays on the page, small, above a short headline:
+                  an ad's landing page should say what the ad said. Hospitals get
+                  "OPDs" only, because admissions and beds are not built yet. */}
+              <p className="text-micro font-bold tracking-wider text-teal-300 uppercase">Clinic management software and EMR</p>
+              <h1 className="mt-3 text-[2.25rem] leading-[1.08] font-extrabold tracking-tight text-white sm:text-display">
+                The backbone of your clinic
               </h1>
-              <p className="measure mt-6 text-body-lg">{DEFINITION}</p>
+              <p className="measure mt-6 text-body-lg">
+                EMR, tokens, appointments, prescriptions, bills and stock in one system, set up for your speciality.
+                For clinics and hospital OPDs, on web and phone.
+              </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <TrialCta placement="home_hero" tone="dark" />
                 <DemoCta placement="home_hero" tone="dark" />
               </div>
               <p className="mt-4 text-small text-teal-200" data-numeric>
-                {TRIAL_DAYS}-day free trial. Then from {rupees(PLANS[0].monthly)} a month for the whole clinic, before GST.
+                {TRIAL_DAYS}-day free trial, no card needed. Then from {rupees(PLANS[0].monthly)} a month for the whole clinic, before GST.
               </p>
-              <StoreBadges className="mt-6" />
+              <StoreBadges className="mt-6" variant="compact" />
             </div>
             <div className="mt-10 lg:max-w-[52rem]">
               <SpecialityPills tone="dark" label="Pick your speciality" />
@@ -95,13 +104,17 @@ export default function HomePage() {
 
       <ClientWall />
 
+      {/* Doctors in their own words, straight after the clinics' logos: the
+          proof sits together, before the page asks anything of the reader. */}
+      <Testimonials speciality="all" doctorWord="doctors" tone="default" />
+
       {/* Pick your speciality */}
       <Section tone="alt" id="specialities">
         <Container>
           <SectionHeader
             eyebrow="Ten editions"
-            title={`Curogrid comes set up for ${SPECIALITY_COUNT} kinds of clinic`}
-            intro="Pick yours. Each page shows that edition's own screens, services and starter prices."
+            title={`An EMR set up for ${SPECIALITY_COUNT} specialities`}
+            intro="Each speciality gets its own services, medicines, tests and procedures on day one, and most add their own tab to the patient's file. Pick yours to see its screens and starter prices."
           />
           <SpecialityChooser />
           <AlsoSupported />
@@ -152,12 +165,11 @@ export default function HomePage() {
               </p>
               <ul className="mt-6 space-y-3 text-body text-gray-800">
                 <li><span className="font-semibold text-gray-900">My line.</span> Tokens in order, each with its wait, and a Call next button.</li>
-                <li><span className="font-semibold text-gray-900">Home.</span> Waiting now, taken today, still to collect.</li>
+                <li><span className="font-semibold text-gray-900">Home.</span> Find a patient, give a token or raise a bill in one tap, and see today&rsquo;s bookings, waiting, collected and due.</li>
                 <li><span className="font-semibold text-gray-900">Patients and bills.</span> The same files and the same bills as the desk.</li>
               </ul>
               <StoreBadges className="mt-8" />
               <p className="mt-3 text-small text-gray-600">
-                {APP_LINKS.appStore ? "" : "The iPhone app is not in the App Store yet. "}
                 <Link href="/mobile-app" className="font-semibold text-teal-700 underline underline-offset-4">More about the phone app</Link>
               </p>
             </div>
@@ -169,10 +181,8 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      <Testimonials speciality="all" doctorWord="doctors" />
-
-      <PriceStrip placement="home_price" note="Every feature is in both plans." />
-      <FaqSection items={HOME_FAQS} tone="alt" />
+      <PriceCompare placement="home_price" />
+      <FaqSection items={HOME_FAQS} />
       <CtaBand placement="home_footer" />
     </>
   );

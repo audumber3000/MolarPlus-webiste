@@ -1,4 +1,6 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, rupees } from "@/content/pricing";
 import { GENERAL_COURSE } from "./types";
 
 /**
@@ -17,12 +19,13 @@ export const PAEDIATRICS: Speciality = {
   madeFor: "Paediatricians (pediatricians), child specialists and children's clinics",
   searchTerm: "pediatric clinic software",
   guide: "growth-and-vaccination-records-pediatric-clinic",
-  metaTitle: "Pediatric Clinic Software in India: Curogrid Paeds",
+  metaTitle: "Pediatric EMR & Clinic Software in India: Curogrid Paeds",
   metaDescription:
-    "Curogrid Paeds, software for paediatricians in India: WHO growth charts with centiles, the IAP vaccine schedule from the date of birth, syrups and drops first, milestones. From ₹420 a month.",
+    `Curogrid Paeds, software for paediatricians in India: WHO growth charts with centiles, the IAP vaccine schedule from the date of birth, syrups and drops first, milestones. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Paeds: software for children's clinics",
   lead: "Curogrid Paeds is clinic software for paediatricians and child specialists in India. A child's weight, length and head are drawn on WHO growth charts with their centile. The vaccines are laid out from the date of birth on the IAP schedule, with the next one due shown on the file. Syrups and drops are offered first, and milestones are a tick.",
   card: "WHO growth charts, the vaccine schedule from birth, syrups and drops first.",
+  hook: "Growth charts and vaccines",
   overview: {
     title: "Software for a paediatric clinic or child specialist in India",
     body: [
@@ -176,7 +179,7 @@ export const PAEDIATRICS: Speciality = {
     },
     {
       q: "Is there a phone app for a children's clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the visit and opens a child's growth chart on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONES}. The doctor sees the line, writes the visit and opens a child's growth chart on the phone. Curogrid also runs in a web browser and as a Windows app.${IPHONE_SOON}`,
     },
   ],
 };

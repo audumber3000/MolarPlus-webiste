@@ -1,4 +1,6 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, rupees } from "@/content/pricing";
 
 /**
  * Curogrid Diabetes. Every list is copied from the app repo as it stood on
@@ -16,12 +18,13 @@ export const DIABETOLOGY: Speciality = {
   doctor: "diabetologist",
   madeFor: "Diabetologists, endocrinologists, physicians who run a diabetes clinic, and thyroid clinics",
   searchTerm: "diabetes clinic software",
-  metaTitle: "Diabetes Clinic Software in India: Curogrid Diabetes",
+  metaTitle: "Diabetes EMR & Clinic Software in India: Curogrid Diabetes",
   metaDescription:
-    "Curogrid Diabetes, software for diabetologists in India: HbA1c over time against the target, home sugars and insulin doses, the yearly eye, foot and kidney checks done or due, an insulin chart printed. From ₹420 a month.",
+    `Curogrid Diabetes, software for diabetologists in India: HbA1c over time against the target, home sugars and insulin doses, the yearly eye, foot and kidney checks done or due, an insulin chart printed. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Diabetes: software for diabetes clinics",
   lead: "Curogrid Diabetes is clinic software for diabetologists and diabetes and thyroid clinics in India. Each patient's Sugar control tab draws HbA1c over time against the usual 7% target, with the latest home sugars, the insulin doses and low sugar episodes. The yearly eye, foot, kidney, lipid and ECG checks show as done or due, and the insulin chart prints for the patient.",
   card: "HbA1c over time, home sugars and insulin, the yearly checks done or due.",
+  hook: "HbA1c and sugars over time",
   overview: {
     title: "Software for a diabetes and endocrine clinic in India",
     body: [
@@ -150,7 +153,7 @@ export const DIABETOLOGY: Speciality = {
     },
     {
       q: "Is there a phone app for a diabetes clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the review and opens a patient's Sugar control tab on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONES}. The doctor sees the line, writes the review and opens a patient's Sugar control tab on the phone. Curogrid also runs in a web browser and as a Windows app.${IPHONE_SOON}`,
     },
   ],
 };

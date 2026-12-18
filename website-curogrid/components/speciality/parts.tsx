@@ -1,5 +1,6 @@
 import { GST_PERCENT, PLANS, TRIAL_DAYS, TRIAL_PLAN, rupees } from "@/content/pricing";
 import type { Speciality } from "@/lib/specialities";
+import { notYet, whenLine, whyAndWhen } from "@/content/roadmap";
 
 /**
  * Pieces of the speciality page (ShowcasePage), kept apart so they stay small.
@@ -35,11 +36,11 @@ export function sharedFaqs(s: Speciality) {
     },
     {
       q: "Is Curogrid ABDM compliant, and does it support ABHA?",
-      a: "Not yet. A patient's 14-digit ABHA number can be recorded on their file, where it is marked as not checked with ABDM. Curogrid does not yet verify an ABHA number, create one or share records through ABDM.",
+      a: `Not yet. A patient's 14-digit ABHA number can be recorded on their file, where it is marked as not checked with ABDM. Curogrid does not yet verify an ABHA number, create one or share records through ABDM.${whyAndWhen("abdm")}`,
     },
     {
       q: "Does Curogrid work offline or in Hindi?",
-      a: "No. Curogrid needs an internet connection. The phone app tells you when it is offline and saves nothing until the connection is back, and on a computer a visit you are typing is kept on that computer until it can be saved. The screens are in English only.",
+      a: `No. Curogrid needs an internet connection. The phone app tells you when it is offline and saves nothing until the connection is back, and on a computer a visit you are typing is kept on that computer until it can be saved.${whenLine("offline")} The screens and the printed prescription are in English only.${notYet("languages").target ? ` Hindi is planned for ${notYet("languages").target}.` : ""}`,
     },
   ];
 }

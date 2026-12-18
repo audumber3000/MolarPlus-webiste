@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { buildMetadata } from "@/lib/seo";
 import { ADDRESS_LINE, SITE } from "@/lib/site";
 import { BELIEFS, KEY_FACTS, SPECIALITY_COUNT } from "@/content/pages";
+import { NOT_YET } from "@/content/roadmap";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Curogrid: Clinic Software from Clino Health",
@@ -84,7 +85,9 @@ export default function AboutPage() {
           <h2 className="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-h2">Who makes Curogrid?</h2>
           <p className="measure mt-4 text-body-lg text-gray-700">
             Curogrid is made by {SITE.parent}, whose office is in Pune, Maharashtra. The same company
-            makes MolarPlus for dental clinics and dental labs.
+            makes MolarPlus for dental clinics and dental labs. {SITE.parent} is the name we work under;
+            the registered company behind it, which signs contracts and takes payments, is {SITE.legalName}.
+            You will see that name on invoices and on the payment page.
           </p>
           <dl className="mt-8 max-w-3xl divide-y divide-gray-200 border-y border-gray-200">
             <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
@@ -114,6 +117,30 @@ export default function AboutPage() {
                 <a href={`mailto:${SITE.email}`} className="underline-offset-4 hover:underline">{SITE.email}</a>
               </dd>
             </div>
+          </dl>
+        </Container>
+      </Section>
+
+      <Section id="not-yet">
+        <Container>
+          <h2 className="max-w-[24ch] text-[1.75rem] leading-tight font-bold tracking-tight sm:text-h2">What Curogrid does not do yet, and why</h2>
+          <p className="measure mt-4 text-body-lg text-gray-700">
+            Doctors ask us about these. Here is where each one stands, what you can do today, and the date when we have set one.
+          </p>
+          <dl className="mt-8 max-w-4xl divide-y divide-gray-200 border-y border-gray-200">
+            {NOT_YET.map((item) => (
+              <div key={item.key} className="grid gap-2 py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                <dt className="font-semibold text-gray-900">
+                  {item.title}
+                  <span className="mt-1 block text-small font-semibold text-teal-700">{item.target ? `Planned for ${item.target}` : "No date set yet"}</span>
+                </dt>
+                <dd className="text-body text-gray-700">
+                  {item.why && <>{item.why} </>}
+                  <span className="text-gray-900">Today: </span>
+                  {item.today}
+                </dd>
+              </div>
+            ))}
           </dl>
         </Container>
       </Section>

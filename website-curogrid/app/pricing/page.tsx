@@ -4,6 +4,8 @@ import { Container, Section, SectionHeader } from "@/components/ui/Section";
 import { PageHero } from "@/components/PageHero";
 import { PricingCards } from "@/components/sections/PricingCards";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { PriceCompare } from "@/components/sections/PriceCompare";
+import { HospitalPlanCards } from "@/components/sections/HospitalPlanCards";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { softwareApplicationSchema } from "@/lib/jsonld";
@@ -125,11 +127,32 @@ export default function PricingPage() {
             </ul>
           </div>
           <p className="mt-10 text-body text-gray-700">
-            Running a hospital with beds? <Link href="/hospitals" className="font-semibold text-teal-700 underline underline-offset-4">See what is planned for hospitals</Link>.
             Still comparing? Read <Link href="/blog/how-to-choose-clinic-management-software-india" className="font-semibold text-teal-700 underline underline-offset-4">nine questions to ask before choosing clinic software</Link>.
           </p>
         </Container>
       </Section>
+
+      {/* Hospitals: priced by the year, planned and not on sale, because the
+          inpatient side is not built. The OPD runs on the clinic plans today. */}
+      <Section tone="alt" id="hospitals">
+        <Container>
+          <SectionHeader
+            eyebrow="For hospitals"
+            title="Hospital plans, priced by the year"
+            intro="For hospitals of 10 to 25 beds, priced on beds and staff, however many patients walk in. Admissions, the bed board and the discharge summary are being built, so these plans are not on sale yet. A hospital can run its OPD on a clinic plan today."
+          />
+          <HospitalPlanCards />
+          <p className="measure mt-6 text-[0.9375rem] text-gray-600">
+            Rupees, before {GST_PERCENT}% GST.{" "}
+            <Link href="/hospitals" className="font-semibold text-teal-700 underline underline-offset-4">
+              What works for a hospital today
+            </Link>
+            .
+          </p>
+        </Container>
+      </Section>
+
+      <PriceCompare placement="pricing_compare" tone="default" />
 
       {/* Price questions only. The product questions are on /faq and /features. */}
       <FaqSection items={PRICING_FAQS} title="Questions about Curogrid's price" tone="alt" />

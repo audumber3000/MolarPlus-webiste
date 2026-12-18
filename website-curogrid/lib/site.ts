@@ -6,6 +6,8 @@
  * live. Each is marked TODO (blocks launch). `README.md` lists them.
  */
 
+import { notYet } from "@/content/roadmap";
+
 export const SITE = {
   name: "Curogrid",
   /** Parent company. Curogrid is a Clino Health product, the same
@@ -80,12 +82,37 @@ export const APP_LINKS: {
   playStore: string | null;
   appStore: string | null;
   windows: string | null;
+  mac: string | null;
 } = {
   // Live since November 2026 (ClinoHealth Systems, com.curogrid.app).
   playStore: "https://play.google.com/store/apps/details?id=com.curogrid.app",
+  // Not listed yet (checked 17 December 2026: no App Store, Microsoft Store
+  // or Mac App Store result for "Curogrid"). Each badge shows "Coming soon"
+  // until its URL is pasted here.
   appStore: null,
   windows: null,
+  mac: null,
 };
+
+/**
+ * Which phones the app is on, for every sentence that names them. The
+ * iPhone is only named as supported once `APP_LINKS.appStore` is set: a
+ * doctor who reads "iPhone" and finds nothing in the App Store has been
+ * told something untrue. Pasting the link there updates every page.
+ */
+export const IPHONE_LIVE = Boolean(APP_LINKS.appStore);
+/** "Android and iPhone", or "Android" until the iPhone app is listed. */
+export const PHONES = IPHONE_LIVE ? "Android and iPhone" : "Android";
+/** Appended where the phones are named: "" once the iPhone app is listed. */
+/** The owner's date for the iPhone app, from content/roadmap.ts. */
+export const IPHONE_DATE = notYet("iphone").target;
+export const IPHONE_SOON = IPHONE_LIVE
+  ? ""
+  : ` The iPhone app is ${IPHONE_DATE ? `planned for ${IPHONE_DATE}` : "coming soon"}; until then Curogrid works in Safari on an iPhone.`;
+/** For short lists such as "Runs on". */
+export const PLATFORMS = IPHONE_LIVE
+  ? "Web browser, Android, iPhone and Windows"
+  : `Web browser, Android and Windows (iPhone app ${IPHONE_DATE ? `planned for ${IPHONE_DATE}` : "coming soon"})`;
 
 export const SIGNUP_URL = `${SITE.appUrl}/signup`;
 export const LOGIN_URL = `${SITE.appUrl}/login`;

@@ -7,7 +7,7 @@ import { TRIAL_DAYS, TRIAL_PLAN } from "@/content/pricing";
 export function CtaBand({
   placement,
   title = "Try Curogrid in your own clinic",
-  body = `The trial is ${TRIAL_DAYS} days of the ${TRIAL_PLAN} plan. Pick your speciality, and the services, medicines and booking are set up before your first patient.`,
+  body = `${TRIAL_DAYS} days of the ${TRIAL_PLAN} plan, free, and no card needed. Pick your speciality, and the services, medicines and booking are set up before your first patient.`,
   whatsappMessage,
   photo,
 }: {

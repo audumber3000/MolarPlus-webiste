@@ -1,4 +1,4 @@
-import { ADDRESS_LINE, FACTS_CHECKED, SIGNUP_URL, SITE } from "@/lib/site";
+import { ADDRESS_LINE, FACTS_CHECKED, SIGNUP_URL, SITE, PHONES } from "@/lib/site";
 import { SPECIALITIES, gapWords, type Speciality } from "@/lib/specialities";
 import { getAllPosts } from "@/lib/blog";
 import { FAQ_GROUPS, PRICING_FAQS, type Faq } from "./faq";
@@ -115,8 +115,8 @@ export function pricingMarkdown(level = 1): string[] {
     "Admitting patients, the bed board and the discharge summary are not built. These hospital plans cannot be bought today. The prices are the planned ones.",
     "",
     ...table(
-      ["Planned plan", "Planned price a month", "What it is planned to allow"],
-      HOSPITAL_PLANS.map((plan) => [plan.name, rupees(plan.monthly), plan.features.join("; ")]),
+      ["Planned plan", "Planned price a year", "What it is planned to allow"],
+      HOSPITAL_PLANS.map((plan) => [plan.name, rupees(plan.annual), plan.features.join("; ")]),
     ),
     "",
     h(level + 1, "Questions about price"),
@@ -182,7 +182,7 @@ export function mobileMarkdown(level = 2): string[] {
   return [
     h(level, `The ${SITE.name} phone app`),
     "",
-    `The ${SITE.name} phone app is the Android and iPhone version of ${SITE.name} clinic software. It signs in to the same clinic as the web version and is included in both plans.${STORE_NOTE}`,
+    `The ${SITE.name} phone app is the ${PHONES} version of ${SITE.name} clinic software. It signs in to the same clinic as the web version and is included in both plans.${STORE_NOTE}`,
     "",
     `Page: ${pageUrl("/mobile-app")}`,
     "",

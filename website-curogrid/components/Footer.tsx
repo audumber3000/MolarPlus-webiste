@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { Container } from "./ui/Section";
 import { SocialLinks } from "./SocialLinks";
-import { ANY_STORE_LIVE, StoreBadges } from "./StoreBadges";
+import { StoreBadges } from "./StoreBadges";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { ADDRESS_LINE, SITE, whatsappLink } from "@/lib/site";
 import { SPECIALITIES } from "@/lib/specialities";
@@ -110,7 +110,7 @@ export function Footer() {
               <SocialLinks className="-ml-3" />
             </nav>
             {/* Sitewide badges only once an app is really listed. */}
-            {ANY_STORE_LIVE && <StoreBadges className="mt-5" />}
+            <StoreBadges className="mt-5" />
           </div>
 
           {COLUMNS.map((column) => (

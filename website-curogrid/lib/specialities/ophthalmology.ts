@@ -1,4 +1,6 @@
+import { IPHONE_SOON, PHONES } from "@/lib/site";
 import type { Speciality } from "./types";
+import { PLANS, rupees } from "@/content/pricing";
 import { GENERAL_COURSE } from "./types";
 
 /**
@@ -18,12 +20,13 @@ export const OPHTHALMOLOGY: Speciality = {
   doctor: "ophthalmologist",
   madeFor: "Ophthalmologists, eye surgeons and eye clinics with an optometrist",
   searchTerm: "eye clinic software",
-  metaTitle: "Eye Clinic Software in India: Curogrid Eye",
+  metaTitle: "Eye EMR & Clinic Software in India: Curogrid Eye",
   metaDescription:
-    "Curogrid Eye, software for ophthalmologists and eye clinics in India: vision, glasses and eye pressure for each eye side by side, high pressure flagged, the glasses prescription printed, checks after cataract surgery. From ₹420 a month.",
+    `Curogrid Eye, software for ophthalmologists and eye clinics in India: vision, glasses and eye pressure for each eye side by side, high pressure flagged, the glasses prescription printed, checks after cataract surgery. From ${rupees(PLANS[0].monthly)} a month.`,
   h1: "Curogrid Eye: software for eye clinics",
   lead: "Curogrid Eye is clinic software for ophthalmologists and eye clinics in India. The eye visit records each eye side by side: vision, the glasses power, eye pressure, the front of the eye and the retina. The patient's Eyes tab shows each eye's latest readings and flags a pressure above 21. The glasses prescription prints from the visit, and the checks after cataract surgery are laid out from the day of surgery.",
   card: "Each eye side by side, high pressure flagged, the glasses prescription printed.",
+  hook: "Both eyes side by side",
   overview: {
     title: "Software for an eye clinic in India",
     body: [
@@ -155,7 +158,7 @@ export const OPHTHALMOLOGY: Speciality = {
     },
     {
       q: "Is there a phone app for an eye clinic?",
-      a: "Yes, for Android and iPhone. The doctor sees the line, writes the visit and opens a patient's Eyes tab on the phone. Curogrid also runs in a web browser and as a Windows app.",
+      a: `Yes, for ${PHONES}. The doctor sees the line, writes the visit and opens a patient's Eyes tab on the phone. Curogrid also runs in a web browser and as a Windows app.${IPHONE_SOON}`,
     },
   ],
 };

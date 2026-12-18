@@ -13,6 +13,8 @@ import {
 } from "./pricing";
 import { SPECIALITIES } from "@/lib/specialities";
 import { STORE_NOTE } from "./pages";
+import { PHONES } from "@/lib/site";
+import { whenLine, whyAndWhen } from "./roadmap";
 
 /**
  * General questions, for the homepage, /pricing and /faq. Speciality
@@ -54,7 +56,7 @@ export const ABOUT_FAQS: Faq[] = [
   },
   {
     q: "Is Curogrid for hospitals?",
-    a: "Not yet. Curogrid today is for clinics and OPD work, and a hospital can run its OPD on it. Admitting a patient, the bed board and the discharge summary are not built. They are being built, with plans for hospitals of 10 to 25 beds to follow, and no date has been set.",
+    a: `Not yet. Curogrid today is for clinics and OPD work, and a hospital can run its OPD on it. Admitting a patient, the bed board and the discharge summary are not built. They are being built, with plans for hospitals of 10 to 25 beds to follow.${whenLine("hospital") || " No date has been set."}`,
   },
   {
     q: "I run a dental clinic. Should I use Curogrid?",
@@ -104,7 +106,7 @@ export const PRICING_FAQS: Faq[] = [
 export const PRODUCT_FAQS: Faq[] = [
   {
     q: "Does Curogrid work on a phone?",
-    a: `Yes. Curogrid has a phone app for Android and iPhone as well as the web version. The doctor can see the line, call the next patient and write the visit from the phone, and the desk can give tokens, raise bills and take payments.${STORE_NOTE}`,
+    a: `Yes. Curogrid has a phone app for ${PHONES} as well as the web version. The doctor can see the line, call the next patient and write the visit from the phone, and the desk can give tokens, raise bills and take payments.${STORE_NOTE}`,
   },
   {
     q: "Do I need to install anything on the clinic computer?",
@@ -120,7 +122,7 @@ export const PRODUCT_FAQS: Faq[] = [
   },
   {
     q: "Does Curogrid send reminders to patients?",
-    a: `Yes. Curogrid sends reminders by WhatsApp and email. On ${plus.name} they go from the Curogrid number, and on ${pro.name} from your clinic's own WhatsApp number. SMS is not available yet.`,
+    a: `Yes. Curogrid sends reminders by WhatsApp and email. On ${plus.name} they go from the Curogrid number, and on ${pro.name} from your clinic's own WhatsApp number. SMS is not available yet.${whyAndWhen("sms")}`,
   },
   {
     q: "Which reports does Curogrid have?",

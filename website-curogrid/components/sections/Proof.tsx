@@ -119,13 +119,35 @@ function Card({ t, sample }: { t: Quote; sample: boolean }) {
   );
 }
 
-/** What doctors of this speciality say. */
-export function Testimonials({ speciality, doctorWord }: { speciality: string; doctorWord: string }) {
-  const real: ReadonlyArray<Quote> = testimonialsFor(speciality);
-  const samples = DEV && real.length === 0 ? SAMPLE_TESTIMONIALS[speciality] ?? [] : [];
+/** The home page's samples in development: one quote from each of these specialities. */
+const HOME_SAMPLE_ORDER = ["general_practice", "physiotherapy", "dermatology", "paediatrics", "obstetrics_gynaecology", "ophthalmology"];
+
+function samplesFor(speciality: string): ReadonlyArray<Quote> {
+  if (speciality !== "all") return SAMPLE_TESTIMONIALS[speciality] ?? [];
+  return HOME_SAMPLE_ORDER.flatMap((key) => (SAMPLE_TESTIMONIALS[key] ?? []).slice(0, 1));
+}
+
+/**
+ * What doctors of this speciality say, or doctors of every speciality on
+ * the home page ("all"). At most `limit` quotes, in the order of
+ * content/proof.ts, so put the strongest first there.
+ */
+export function Testimonials({
+  speciality,
+  doctorWord,
+  tone = "alt",
+  limit = 6,
+}: {
+  speciality: string;
+  doctorWord: string;
+  tone?: "default" | "alt";
+  limit?: number;
+}) {
+  const real: ReadonlyArray<Quote> = testimonialsFor(speciality).slice(0, limit);
+  const samples = DEV && real.length === 0 ? samplesFor(speciality).slice(0, limit) : [];
   if (real.length === 0 && samples.length === 0) return null;
   return (
-    <Section tone="alt">
+    <Section tone={tone}>
       <Container>
         <h2 className="max-w-[22ch] text-[1.75rem] leading-tight font-bold tracking-tight sm:text-h2">What {doctorWord} say</h2>
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

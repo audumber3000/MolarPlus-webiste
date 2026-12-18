@@ -5,6 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { GoogleAds } from "@/components/GoogleAds";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { organizationSchema, websiteSchema } from "@/lib/jsonld";
 import { SITE } from "@/lib/site";
 import { SPECIALITIES } from "@/lib/specialities";
@@ -97,6 +99,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         {/* Renders and loads nothing unless NEXT_PUBLIC_POSTHOG_KEY is set. */}
         <PostHogProvider />
+        {/* Loads nothing unless NEXT_PUBLIC_GOOGLE_ADS_ID is set (lib/ads.ts). */}
+        <GoogleAds />
+        <MobileCtaBar />
       </body>
     </html>
   );

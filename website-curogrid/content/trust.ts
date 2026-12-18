@@ -105,3 +105,12 @@ const ALL: ReadonlyArray<TrustMark> = [
 ];
 
 export const TRUST_MARKS = ALL.filter((m) => m.live);
+
+/**
+ * The privacy promise, shown as the headline of the security band
+ * (TrustMarks). It repeats, in plainer words, what the privacy policy
+ * already commits to (content/legal.ts, PRIVACY, "Who we share it with"):
+ * change the two together, never this one alone.
+ */
+export const PRIVACY_PROMISE =
+  "Your patients' records belong to your clinic. We never sell them, and never share them with pharma companies, advertisers or insurers.";

@@ -1,5 +1,5 @@
 import { TrialCta } from "@/components/Cta";
-import { ANNUAL_SAVING_PERCENT, PLANS, rupees } from "@/content/pricing";
+import { PLANS, annualSavingPercent, rupees } from "@/content/pricing";
 import { cn } from "@/lib/cn";
 
 function Tick() {
@@ -34,7 +34,7 @@ export function PricingCards({ placement, as: Heading = "h3" }: { placement: str
             <span className="text-body text-gray-600"> a month</span>
           </p>
           <p className="mt-2 text-small text-gray-600" data-numeric>
-            or {rupees(plan.annual)} for the year, which is {ANNUAL_SAVING_PERCENT}% less
+            or {rupees(plan.annual)} for the year, which is {annualSavingPercent(plan)}% less
           </p>
           <ul className="mt-6 flex-1 space-y-2.5 border-t border-gray-200 pt-6">
             {plan.features.map((feature) => (
