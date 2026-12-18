@@ -75,8 +75,9 @@ export const ADDRESS_LINE = `${SITE.address.street}, ${SITE.address.city}, ${SIT
 /**
  * Store links for the download badges.
  *
- * `null` means not listed yet. The badge still renders, but is not a
- * link, so launch day is a URL paste here and nothing else.
+ * `null` means not listed yet, and that store's badge is not shown. Paste
+ * the listing's URL here and its badge goes live on every page; for the
+ * App Store, every "Android" on the site also becomes "Android and iPhone".
  */
 export const APP_LINKS: {
   playStore: string | null;
@@ -86,9 +87,8 @@ export const APP_LINKS: {
 } = {
   // Live since November 2026 (ClinoHealth Systems, com.curogrid.app).
   playStore: "https://play.google.com/store/apps/details?id=com.curogrid.app",
-  // Not listed yet (checked 17 December 2026: no App Store, Microsoft Store
-  // or Mac App Store result for "Curogrid"). Each badge shows "Coming soon"
-  // until its URL is pasted here.
+  // The owner is sending these links (18 December 2026). Checked 17 December:
+  // no App Store, Microsoft Store or Mac App Store listing for "Curogrid" yet.
   appStore: null,
   windows: null,
   mac: null,

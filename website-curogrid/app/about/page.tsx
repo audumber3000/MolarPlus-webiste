@@ -4,7 +4,7 @@ import { Container, Section } from "@/components/ui/Section";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { buildMetadata } from "@/lib/seo";
-import { ADDRESS_LINE, SITE } from "@/lib/site";
+import { ADDRESS_LINE, IPHONE_LIVE, SITE } from "@/lib/site";
 import { BELIEFS, KEY_FACTS, SPECIALITY_COUNT } from "@/content/pages";
 import { NOT_YET } from "@/content/roadmap";
 
@@ -128,7 +128,7 @@ export default function AboutPage() {
             Doctors ask us about these. Here is where each one stands, what you can do today, and the date when we have set one.
           </p>
           <dl className="mt-8 max-w-4xl divide-y divide-gray-200 border-y border-gray-200">
-            {NOT_YET.map((item) => (
+            {NOT_YET.filter((item) => !(item.key === "iphone" && IPHONE_LIVE)).map((item) => (
               <div key={item.key} className="grid gap-2 py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
                 <dt className="font-semibold text-gray-900">
                   {item.title}
