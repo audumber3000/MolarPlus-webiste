@@ -84,8 +84,7 @@ const ALL: ReadonlyArray<Story> = [
       'When a line was hidden on a consent form they printed from an Android phone, they told us. We changed how consent forms print, and every clinic on MolarPlus got the fix.',
     ],
     source:
-      'Clinic details and photo from sttdentalmexico.com; consent form printing fixed 27 November 2026',
-    hold: 'Needs the clinic’s OK for the photo and to be named',
+      'Clinic details and photo from sttdentalmexico.com; consent form printing fixed 27 November 2026. The clinic agreed to be named and to the photo (told to us by the owner, 20 December 2026)',
   },
   {
     slug: 'ankita-vanmali',
