@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   },
 };
 
-const PLUS_USD = 5;
-const PRO_USD = 10;
-const GROWTH_USD = 15;
+const PLUS_USD = 4;
+const PRO_USD = 8;
+const GROWTH_USD = 12;
 
 /**
  * When the figures below were last set by hand.
@@ -237,13 +237,13 @@ export default function InternationalPricingPage() {
             International pricing by country
           </h1>
           <p className="text-lg text-gray-600 max-w-3xl mb-3 leading-relaxed">
-Outside India MolarPlus is <strong>Plus at $5</strong>, <strong>Pro at $10</strong> and{' '}
-            <strong>Growth at $15</strong> per month, billed in US dollars. The figures below convert
+Outside India MolarPlus is <strong>Plus at $4</strong>, <strong>Pro at $8</strong> and{' '}
+            <strong>Growth at $12</strong> per month, billed in US dollars. The figures below convert
             those into each local currency, alongside the headline consumption tax rate in each
             country.
           </p>
           <p className="text-sm text-gray-500 max-w-3xl mb-8 leading-relaxed">
-            Annual billing takes 20% off either plan. See the{' '}
+            You can pay monthly or once a year, at the same price. See the{' '}
             <Link href="/pricing" className="font-medium underline decoration-gray-300 hover:decoration-current" style={{ color: colors.primary }}>
               main pricing page
             </Link>{' '}

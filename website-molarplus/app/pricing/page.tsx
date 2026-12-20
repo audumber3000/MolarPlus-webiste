@@ -19,14 +19,14 @@ const CLINIC_COUNT = COMPANY_STATS[0].value;
 export const metadata: Metadata = {
   title: 'Pricing - Plus ₹399, Pro ₹999 & Growth ₹1500/mo',
   description:
-    'Dental clinic software pricing: Plus ₹399, Pro ₹999 and Growth ₹1,500 + GST a month ($5/$10/$15). Save 20% annually. 7-day free trial, no card.',
+    'Dental clinic software pricing: Plus ₹399, Pro ₹999 and Growth ₹1,500 + GST a month ($4/$8/$12). Pay monthly or yearly. 7-day free trial, no card.',
   keywords:
     'dental software pricing India, dental clinic management software cost, multi-branch dental software, dental practice management pricing INR USD, MolarPlus plans',
   alternates: { canonical: `${SITE_URL}/pricing` },
   openGraph: {
     title: 'Pricing - Plus ₹399, Pro ₹999 & Growth ₹1500/mo | MolarPlus',
     description:
-      'Plus ₹399 for one clinic, Pro ₹999 for bigger teams, Growth ₹1,500 for multiple branches. 20% off annually. Start with a 7-day free trial.',
+      'Plus ₹399 for one clinic, Pro ₹999 for bigger teams, Growth ₹1,500 for multiple branches. Pay monthly or yearly. Start with a 7-day free trial.',
     url: `${SITE_URL}/pricing`,
     images: [DEFAULT_OG_IMAGE],
   },
@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: 'How much does each plan cost?',
-    a: 'In India, Plus is ₹399 + GST per month, Pro is ₹999 + GST and Growth is ₹1,500 + GST. Billed annually you save 20% on all three: Plus works out to ₹319/month (₹3,830/year), Pro to ₹799/month (₹9,590/year) and Growth to ₹1,200/month (₹14,400/year). For other countries there is no GST and the plans are $5, $10 and $15 per month, or $48, $96 and $144 per year.',
+    a: 'In India, Plus is ₹399 + GST per month, Pro is ₹999 + GST and Growth is ₹1,500 + GST. You can also pay once a year, at the same monthly price: ₹4,788 for Plus, ₹11,988 for Pro and ₹18,000 for Growth, plus GST. For other countries there is no GST and the plans are $4, $8 and $12 per month, or $48, $96 and $144 per year.',
   },
   {
     q: 'Is GST included in the price?',
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: 'I already use MolarPlus for free. What happens to my account?',
-    a: `Nothing changes immediately. Every clinic that signed up while MolarPlus was free for a single location keeps full access at no charge until ${LEGACY_FREE_END}, and we will email you well before that date. After it, your account moves onto Plus — ₹399 + GST a month, or ₹319 a month billed annually. Your data, settings and history carry across untouched, and your records stay exportable whatever you decide.`,
+    a: `Nothing changes immediately. Every clinic that signed up while MolarPlus was free for a single location keeps full access at no charge until ${LEGACY_FREE_END}, and we will email you well before that date. After it, your account moves onto Plus — ₹399 + GST a month, or ₹4,788 + GST a year. Your data, settings and history carry across untouched, and your records stay exportable whatever you decide.`,
   },
   {
     q: 'Why is MolarPlus not free any more?',
@@ -84,7 +84,7 @@ const pricingJsonLd = {
   '@type': 'Product',
   name: 'MolarPlus Dental Clinic Management Software',
   description:
-    'Dental practice management software. Plus (₹399 + GST/mo, $5/mo) covers one clinic with 5 staff, 500 patients a month and 100 GB storage. Pro (₹999 + GST/mo, $10/mo) raises it to 5 branches, 10 staff, 1,000 patients a month and 150 GB, and adds your own WhatsApp number, granular permissions and the unified inbox. Growth (₹1,500 + GST/mo, $15/mo) removes every ceiling and adds cross-branch reporting. 20% off billed annually.',
+    'Dental practice management software. Plus (₹399 + GST/mo, $4/mo) covers one clinic with 5 staff, 500 patients a month and 100 GB storage. Pro (₹999 + GST/mo, $8/mo) raises it to 5 branches, 10 staff, 1,000 patients a month and 150 GB, and adds your own WhatsApp number, granular permissions and the unified inbox. Growth (₹1,500 + GST/mo, $12/mo) removes every ceiling and adds cross-branch reporting. Pay monthly or yearly at the same price.',
   brand: { '@type': 'Brand', name: 'MolarPlus' },
   offers: [
     {
@@ -94,7 +94,7 @@ const pricingJsonLd = {
       priceCurrency: 'INR',
       priceValidUntil: '2027-12-31',
       description:
-        'India: ₹399 + GST/month, or ₹319/month billed annually (₹3,830/year). The complete product for one clinic: 5 staff logins, 500 patients and 500 appointments a month, 100 GB storage.',
+        'India: ₹399 + GST/month, or ₹4,788 + GST/year. The complete product for one clinic: 5 staff logins, 500 patients and 500 appointments a month, 100 GB storage.',
     },
     {
       '@type': 'Offer',
@@ -103,7 +103,7 @@ const pricingJsonLd = {
       priceCurrency: 'INR',
       priceValidUntil: '2027-12-31',
       description:
-        'India: ₹999 + GST/month, or ₹799/month billed annually (₹9,590/year). Adds up to 5 branches, 10 staff logins, 1,000 patients and appointments a month, 150 GB storage, your own WhatsApp number, granular permissions, unified inbox and priority support.',
+        'India: ₹999 + GST/month, or ₹11,988 + GST/year. Adds up to 5 branches, 10 staff logins, 1,000 patients and appointments a month, 150 GB storage, your own WhatsApp number, granular permissions, unified inbox and priority support.',
     },
     {
       '@type': 'Offer',
@@ -112,31 +112,31 @@ const pricingJsonLd = {
       priceCurrency: 'INR',
       priceValidUntil: '2027-12-31',
       description:
-        'India: ₹1,500 + GST/month, or ₹1,200/month billed annually (₹14,400/year). Removes every ceiling — unlimited branches, staff, patients, appointments and storage — and adds cross-branch consolidated reporting and assisted migration.',
+        'India: ₹1,500 + GST/month, or ₹18,000 + GST/year. Removes every ceiling — unlimited branches, staff, patients, appointments and storage — and adds cross-branch consolidated reporting and assisted migration.',
     },
     {
       '@type': 'Offer',
       name: 'Plus (international)',
-      price: '5',
+      price: '4',
       priceCurrency: 'USD',
       priceValidUntil: '2027-12-31',
-      description: 'Other countries: $5/month, or $4/month billed annually ($48/year).',
+      description: 'Other countries: $4/month, or $48/year.',
     },
     {
       '@type': 'Offer',
       name: 'Pro (international)',
-      price: '10',
+      price: '8',
       priceCurrency: 'USD',
       priceValidUntil: '2027-12-31',
-      description: 'Other countries: $10/month, or $8/month billed annually ($96/year).',
+      description: 'Other countries: $8/month, or $96/year.',
     },
     {
       '@type': 'Offer',
       name: 'Growth (international)',
-      price: '15',
+      price: '12',
       priceCurrency: 'USD',
       priceValidUntil: '2027-12-31',
-      description: 'Other countries: $15/month, or $12/month billed annually ($144/year).',
+      description: 'Other countries: $12/month, or $144/year.',
     },
   ],
 };

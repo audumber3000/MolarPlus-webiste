@@ -49,8 +49,10 @@ const GROWTH_FEATURES = [
   'Priority support with a named contact',
 ];
 
-// Annual is exactly 20% off the monthly rate on every plan and currency.
-const ANNUAL_DISCOUNT_PCT = 20;
+// There is no yearly discount: a year costs twelve months, so the yearly total is
+// worked out from the monthly price and never written by hand. These prices mirror
+// `backend/core/plans.py` in the app repo, which is what checkout charges.
+const MONTHS = 12;
 const GST_RATE = 0.18;
 
 const PRICE = {
@@ -60,16 +62,16 @@ const PRICE = {
     // The GST-inclusive figure is what Cashfree actually charges, so it is
     // shown too rather than sprung on people at checkout.
     exclusiveOfGst: true,
-    plus: { monthly: 399, annualMonthly: 319, annualTotal: 3830 },
-    pro: { monthly: 999, annualMonthly: 799, annualTotal: 9590 },
-    growth: { monthly: 1500, annualMonthly: 1200, annualTotal: 14400 },
+    plus: 399,
+    pro: 999,
+    growth: 1500,
   },
   OTHER: {
     currency: '$',
     exclusiveOfGst: false,
-    plus: { monthly: 5, annualMonthly: 4, annualTotal: 48 },
-    pro: { monthly: 10, annualMonthly: 8, annualTotal: 96 },
-    growth: { monthly: 15, annualMonthly: 12, annualTotal: 144 },
+    plus: 4,
+    pro: 8,
+    growth: 12,
   },
 } as const;
 
@@ -94,7 +96,7 @@ const withGst = (n: number) => Math.round(n * (1 + GST_RATE));
 export default function PricingPlans() {
   const [country, setCountry] = useState<CountryCode | null>(null);
   const [overrideCountry, setOverrideCountry] = useState<CountryCode | null>(null);
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
+  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
   const [showCountrySelect, setShowCountrySelect] = useState(false);
 
   const effectiveCountry = overrideCountry ?? country ?? 'OTHER';
@@ -213,16 +215,14 @@ export default function PricingPlans() {
           />
         </button>
         <span className={`text-lg ${isAnnual ? 'font-semibold text-gray-900' : 'text-gray-500'}`}>
-          Annual <span className="text-green-600 text-sm">(Save {ANNUAL_DISCOUNT_PCT}%)</span>
+          Annual
         </span>
       </div>
 
       <div className="grid gap-6 items-stretch max-w-6xl mx-auto md:grid-cols-3">
         {plans.map((plan) => {
-          const tier = p[plan.key];
-          const displayPrice = isAnnual ? tier.annualMonthly : tier.monthly;
-          const gstMonthly = withGst(tier.monthly);
-          const gstAnnualTotal = withGst(tier.annualTotal);
+          const monthly = p[plan.key];
+          const yearly = monthly * MONTHS;
 
           return (
             <div
@@ -251,23 +251,23 @@ export default function PricingPlans() {
                   className="text-4xl font-bold"
                   style={{ color: plan.featured ? colors.primary : '#111827' }}
                 >
-                  {p.currency}{inr(displayPrice)}
+                  {p.currency}{inr(isAnnual ? yearly : monthly)}
                 </span>
-                <span className="text-gray-500 ml-1">/month</span>
+                <span className="text-gray-500 ml-1">{isAnnual ? '/year' : '/month'}</span>
                 {isIndia && <span className="text-gray-500 text-sm ml-1">+ GST</span>}
               </div>
 
-              <p className="text-sm text-gray-500 mb-2 min-h-[2.5rem]">
+              <p className="text-sm text-gray-500 mb-2">
                 {isAnnual
-                  ? `billed annually — ${p.currency}${inr(tier.annualTotal)}/year`
-                  : `or ${p.currency}${inr(tier.annualMonthly)}/mo billed annually`}
+                  ? `Paid once a year, ${p.currency}${inr(monthly)} a month`
+                  : `or ${p.currency}${inr(yearly)} paid once a year`}
               </p>
 
               {p.exclusiveOfGst ? (
                 <p className="text-xs text-gray-400 mb-5">
                   {isAnnual
-                    ? `${p.currency}${inr(gstAnnualTotal)}/year including 18% GST`
-                    : `${p.currency}${inr(gstMonthly)}/month including 18% GST`}
+                    ? `${p.currency}${inr(withGst(yearly))}/year including 18% GST`
+                    : `${p.currency}${inr(withGst(monthly))}/month including 18% GST`}
                 </p>
               ) : (
                 <div className="mb-5" />
