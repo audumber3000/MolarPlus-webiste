@@ -136,8 +136,7 @@ const ALL: ReadonlyArray<Story> = [
       'They also told us when the items on a bill were not printing in the order they were added. We fixed it, and every clinic on MolarPlus got the same fix.',
     ],
     source:
-      'Our own work for the clinic: letterhead live 20 October 2026, bill item order fixed 4 December 2026. Photos from the clinic’s Justdial listing',
-    hold: 'Needs the clinic’s OK for the photos and to be named',
+      'Our own work for the clinic: letterhead live 20 October 2026, bill item order fixed 4 December 2026. Photos from the clinic’s Justdial listing. The clinic agreed to be named and to the photos (told to us by the owner, 20 December 2026)',
   },
   {
     // The edited video is captioned "Dr. Vishal Roa", but he says a different

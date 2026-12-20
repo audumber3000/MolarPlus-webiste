@@ -178,6 +178,14 @@ export default function PricingPage() {
               Pricing in <strong>India (INR, excluding GST)</strong> and{' '}
               <strong>other countries (USD)</strong>. Use the selector below to switch.
             </p>
+            <Link
+              href="/reviews"
+              className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold underline decoration-gray-300 underline-offset-4 transition-colors hover:decoration-current"
+              style={{ color: colors.primary }}
+            >
+              Hear from dentists who use it
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
           <PricingPlans />
 
