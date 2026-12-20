@@ -391,7 +391,7 @@ export default function MolarPlusPage() {
             id="pricing-title"
             kicker="Pricing"
             title="Simple plans, priced per clinic"
-            lead={`Prices in India, excluding ${Math.round(GST_RATE * 100)}% GST. Paying yearly costs 20% less. Every new clinic starts with ${TRIAL}.`}
+            lead={`Prices in India, excluding ${Math.round(GST_RATE * 100)}% GST. Pay monthly or once a year, at the same price. Every new clinic starts with ${TRIAL}.`}
           />
           <ul className="mt-12 grid gap-6 lg:grid-cols-3">
             {PLANS.map((plan) => (
@@ -411,7 +411,7 @@ export default function MolarPlusPage() {
                   <span className="ml-1 text-ink-muted">a month + GST</span>
                 </p>
                 <p className="mt-2 text-sm text-ink-muted">
-                  or {inr(plan.annualMonthly)} a month billed yearly ({inr(plan.annualTotal)} a year + GST)
+                  or {inr(plan.annualTotal)} a year + GST
                 </p>
                 {plan.inherits ? <p className="mt-6 text-sm font-semibold text-ink">{plan.inherits}</p> : null}
                 <ul className={`${plan.inherits ? 'mt-3' : 'mt-6'} space-y-2.5`}>

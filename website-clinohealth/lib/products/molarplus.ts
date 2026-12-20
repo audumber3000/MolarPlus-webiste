@@ -141,7 +141,7 @@ export const OG_IMAGE = { url: `${IMG}/desktop/windows/01-today.jpg`, width: 384
 
 /**
  * India prices, excluding GST (website-molarplus/components/PricingPlans.tsx, PRICES.IN).
- * Annual is 20% off the monthly rate. GST is 18% and added at checkout.
+ * No yearly discount: a year is twelve months. GST is 18% and added at checkout.
  */
 export const GST_RATE = 0.18;
 export const TRIAL = '7 days of Pro, with no card needed to start';
@@ -151,7 +151,6 @@ export const PLANS: {
   name: string;
   tagline: string;
   monthly: number;
-  annualMonthly: number;
   annualTotal: number;
   featured?: boolean;
   inherits?: string;
@@ -162,11 +161,10 @@ export const PLANS: {
     name: 'Plus',
     tagline: 'Everything one clinic needs to run its day',
     monthly: 399,
-    annualMonthly: 319,
-    annualTotal: 3830,
+    annualTotal: 4788,
     featured: true,
     features: [
-      'One clinic, 500 patients and 500 appointments a month',
+      'One clinic, 1,000 patients and 1,000 appointments a month',
       'Dental charting, treatment plans and prescriptions',
       'Billing, invoices, payments, expenses and inventory',
       'WhatsApp and email reminders from a verified MolarPlus sender',
@@ -182,13 +180,12 @@ export const PLANS: {
     name: 'Pro',
     tagline: 'A bigger team, and up to five locations',
     monthly: 999,
-    annualMonthly: 799,
-    annualTotal: 9590,
+    annualTotal: 11988,
     inherits: 'Everything in Plus, and:',
     features: [
       'Up to 5 clinic branches',
       'Up to 10 staff logins',
-      '1,000 patients and 1,000 appointments a month',
+      '2,000 patients and 2,000 appointments a month',
       '150 GB document and X-ray storage',
       'WhatsApp sent from your own number',
       'Per-person permissions across 13 modules',
@@ -201,8 +198,7 @@ export const PLANS: {
     name: 'Growth',
     tagline: 'For groups past five locations, with no ceilings',
     monthly: 1500,
-    annualMonthly: 1200,
-    annualTotal: 14400,
+    annualTotal: 18000,
     inherits: 'Everything in Pro, and:',
     features: [
       'Unlimited clinic branches, switched in one login',
@@ -235,7 +231,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does MolarPlus cost?',
-    a: 'In India, Plus is ₹399 a month, Pro is ₹999 a month and Growth is ₹1,500 a month, plus 18% GST. Paying yearly costs 20% less: ₹3,830, ₹9,590 and ₹14,400 a year, plus GST.',
+    a: 'In India, Plus is ₹399 a month, Pro is ₹999 a month and Growth is ₹1,500 a month, plus 18% GST. You can also pay once a year, at the same monthly price: ₹4,788, ₹11,988 and ₹18,000, plus GST.',
   },
   {
     q: 'Is there a free trial?',
