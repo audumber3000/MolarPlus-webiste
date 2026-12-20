@@ -4,8 +4,8 @@ import { ArrowRight } from 'lucide-react';
 import { SITE_URL, colors, DEFAULT_OG_IMAGE } from '@/lib/seo';
 import { APP_URL } from '@/lib/constants';
 import { SignupLink } from '@/components/TrackedCTA';
-import ClinicStory, { DraftSlot } from '@/components/ClinicStory';
-import { DRAFT_STORIES, STORIES } from '@/lib/stories';
+import ClinicStory from '@/components/ClinicStory';
+import { STORIES } from '@/lib/stories';
 
 const TITLE = 'MolarPlus Reviews: Dentists on Running Their Clinic With It';
 const DESCRIPTION =
@@ -35,7 +35,9 @@ const videosJsonLd = STORIES.flatMap((s) =>
           name: `${s.name}, ${s.clinic}, on using MolarPlus`,
           description: s.paragraphs[0],
           thumbnailUrl: `${SITE_URL}${s.photo}`,
-          contentUrl: `${SITE_URL}${s.video.src}`,
+          ...(s.video.youtubeId
+            ? { embedUrl: `https://www.youtube.com/embed/${s.video.youtubeId}` }
+            : { contentUrl: `${SITE_URL}${s.video.src}` }),
           uploadDate: `${s.video.added}T00:00:00+05:30`,
           duration: s.video.isoLength,
         },
@@ -63,9 +65,6 @@ export default function ReviewsPage() {
         <div className="mx-auto max-w-6xl space-y-24 px-4 sm:px-6 md:space-y-32 lg:px-8">
           {STORIES.map((story, i) => (
             <ClinicStory key={story.slug} story={story} flip={i % 2 === 1} />
-          ))}
-          {DRAFT_STORIES.map((draft, i) => (
-            <DraftSlot key={draft.slug} draft={draft} flip={(STORIES.length + i) % 2 === 1} />
           ))}
         </div>
       </section>

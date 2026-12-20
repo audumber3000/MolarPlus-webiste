@@ -7,8 +7,9 @@ import { trackVideoPlayed } from '@/analytics/track';
 import type { StoryVideo } from '@/lib/stories';
 
 /**
- * A portrait clinic video. Nothing but the still is downloaded until someone
- * presses play, so several videos on one page cost nothing up front.
+ * A portrait clinic video, from YouTube when the story has a `youtubeId` and
+ * from our own copy until then. Only the still loads with the page. YouTube's
+ * player (and its cookies) arrive when someone presses play, not before.
  */
 export default function StoryVideoPlayer({
   video,
@@ -23,6 +24,8 @@ export default function StoryVideoPlayer({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
+  const onYouTube = video.youtubeId !== '';
+  const label = `${name} on using MolarPlus`;
 
   const start = () => {
     setStarted(true);
@@ -33,25 +36,43 @@ export default function StoryVideoPlayer({
 
   return (
     <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-gray-100">
-      <video
-        ref={ref}
-        src={video.src}
-        poster={poster}
-        preload="none"
-        playsInline
-        controls={started}
-        tabIndex={started ? 0 : -1}
-        aria-label={`${name} on using MolarPlus`}
-        className="h-full w-full object-cover"
-      >
-        <track
-          kind="subtitles"
-          src={video.captions}
-          srcLang="en"
-          label="English"
-          default={Boolean(video.language)}
-        />
-      </video>
+      {onYouTube ? (
+        started ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&playsinline=1&rel=0${
+              video.language ? '&cc_load_policy=1&cc_lang_pref=en' : ''
+            }`}
+            title={label}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="h-full w-full"
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover" />
+        )
+      ) : (
+        <video
+          ref={ref}
+          src={video.src}
+          poster={poster}
+          preload="none"
+          playsInline
+          controls={started}
+          tabIndex={started ? 0 : -1}
+          aria-label={label}
+          className="h-full w-full object-cover"
+        >
+          <track
+            kind="subtitles"
+            src={video.captions}
+            srcLang="en"
+            label="English"
+            default={Boolean(video.language)}
+          />
+        </video>
+      )}
 
       {!started && (
         <button

@@ -1,9 +1,19 @@
 import { colors } from '@/lib/seo';
 import StoryVideoPlayer from '@/components/StoryVideoPlayer';
-import type { DraftStory, Story } from '@/lib/stories';
+import type { Story } from '@/lib/stories';
 
 /** One clinic's story: portrait video or photo on one side, the story on the other. */
 export default function ClinicStory({ story, flip }: { story: Story; flip: boolean }) {
+  const who = (
+    <>
+      <div className="font-bold text-[#1a1c4b]">{story.name}</div>
+      <div className="text-[15px] text-gray-600">
+        {story.clinic}, {story.place}
+      </div>
+      {story.experience && <div className="text-[15px] text-gray-500">{story.experience}</div>}
+    </>
+  );
+
   return (
     <article
       id={story.slug}
@@ -19,7 +29,7 @@ export default function ClinicStory({ story, flip }: { story: Story; flip: boole
             name={story.name}
             slug={story.slug}
           />
-        ) : (
+        ) : story.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={story.photo}
@@ -27,10 +37,21 @@ export default function ClinicStory({ story, flip }: { story: Story; flip: boole
             loading="lazy"
             className="aspect-[4/5] w-full rounded-2xl object-cover"
           />
+        ) : (
+          // Held stories only, so this never reaches the built site.
+          <div className="flex aspect-[4/5] w-full items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 text-sm text-gray-500">
+            Photo goes here
+          </div>
         )}
       </div>
 
       <div className="max-w-xl">
+        {story.hold && (
+          <p className="mb-5 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            Not live yet. {story.hold}.
+          </p>
+        )}
+
         <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-[#1a1c4b] md:text-4xl">
           {story.headline}
         </h2>
@@ -41,53 +62,22 @@ export default function ClinicStory({ story, flip }: { story: Story; flip: boole
           ))}
         </div>
 
-        <figure className="mt-8 border-l-4 pl-6" style={{ borderColor: colors.secondary }}>
-          <blockquote className="text-xl font-semibold leading-snug text-[#1a1c4b]">
-            “{story.quote}”
-          </blockquote>
-          {story.quoteTranslatedFrom && (
-            <p className="mt-2 text-sm text-gray-500">Translated from {story.quoteTranslatedFrom}</p>
-          )}
-          <figcaption className="mt-5">
-            <div className="font-bold text-[#1a1c4b]">{story.name}</div>
-            <div className="text-[15px] text-gray-600">
-              {story.clinic}, {story.place}
-            </div>
-            {story.experience && (
-              <div className="text-[15px] text-gray-500">{story.experience}</div>
+        {story.quote ? (
+          <figure className="mt-8 border-l-4 pl-6" style={{ borderColor: colors.secondary }}>
+            <blockquote className="text-xl font-semibold leading-snug text-[#1a1c4b]">
+              “{story.quote}”
+            </blockquote>
+            {story.quoteTranslatedFrom && (
+              <p className="mt-2 text-sm text-gray-500">
+                Translated from {story.quoteTranslatedFrom}
+              </p>
             )}
-          </figcaption>
-        </figure>
+            <figcaption className="mt-5">{who}</figcaption>
+          </figure>
+        ) : (
+          <div className="mt-8">{who}</div>
+        )}
       </div>
     </article>
-  );
-}
-
-/** Local preview only: shows where the next story goes. Never in the built site. */
-export function DraftSlot({ draft, flip }: { draft: DraftStory; flip: boolean }) {
-  const isVideo = draft.kind === 'video';
-  return (
-    <div
-      className={`grid items-center gap-10 md:gap-14 lg:gap-20 ${
-        flip ? 'md:grid-cols-[1fr_minmax(0,22rem)]' : 'md:grid-cols-[minmax(0,22rem)_1fr]'
-      }`}
-    >
-      <div
-        className={`mx-auto flex w-full max-w-[22rem] items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 text-sm text-gray-500 ${
-          isVideo ? 'aspect-[9/16]' : 'aspect-[4/5]'
-        } ${flip ? 'md:order-2' : ''}`}
-      >
-        {isVideo ? 'Video goes here' : 'Photo goes here'}
-      </div>
-      <div className="max-w-xl">
-        <h2 className="text-3xl font-extrabold tracking-tight text-gray-400">
-          {isVideo ? 'Next video story' : 'Next photo story'}
-        </h2>
-        <p className="mt-4 text-lg text-gray-500">
-          Needs the doctor’s name, clinic, city and what they said. Visitors do not see this slot.
-          Fill it in lib/stories.ts.
-        </p>
-      </div>
-    </div>
   );
 }

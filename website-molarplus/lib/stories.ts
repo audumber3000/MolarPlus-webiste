@@ -1,21 +1,23 @@
 /**
  * Clinic stories shown on /reviews. REAL CUSTOMERS ONLY.
  *
- * Every line of a story has to come from the doctor: their video, their
- * message or a call with them. `source` records where, so anyone can check a
- * sentence later. Do not fill a gap with something that sounds likely.
+ * Every line of a story has to come from the doctor (their video, a message, a
+ * call) or from work we really did with that clinic. `source` records where, so
+ * anyone can check a sentence later. A quote is only ever the doctor's own words.
  *
- * A story with `draft: true` shows as an empty slot in `npm run dev` and is
- * left out of the built site, so an unfinished one can never go live.
+ * `hold` keeps a story out of the built site: it shows in `npm run dev` with
+ * the reason on it, and goes live when the `hold` line is deleted.
  *
- * ── Adding a story ────────────────────────────────────────────────────────
- * 1. Put the photo in public/reviews/ (portrait, at least 720px wide).
- * 2. For a video, also add the .mp4 (under 5 MB) and an English .vtt.
- * 3. Fill in a draft below and delete its `draft` line.
+ * ── Videos ────────────────────────────────────────────────────────────────
+ * Videos play from YouTube once `youtubeId` is filled in (the part after
+ * watch?v= or /shorts/). Until then the copy in public/reviews/ plays.
  */
 export type StoryVideo = {
+  /** e.g. "dQw4w9WgXcQ". Empty until the video is on the MolarPlus channel. */
+  youtubeId: string;
+  /** Our own copy, played while `youtubeId` is empty. */
   src: string;
-  /** English subtitles. */
+  /** English subtitles for our own copy. */
   captions: string;
   /** Shown on the play button, e.g. "0:26". */
   length: string;
@@ -33,25 +35,20 @@ export type Story = {
   clinic: string;
   place: string;
   experience?: string;
-  /** Portrait photo. Doubles as the video's still. */
+  /** Portrait photo. Doubles as the video's still. Empty shows a slot in dev. */
   photo: string;
   video?: StoryVideo;
   headline: string;
-  quote: string;
+  quote?: string;
   /** Set when the quote is our translation, e.g. "Hindi". */
   quoteTranslatedFrom?: string;
   paragraphs: string[];
   source: string;
-  draft?: false;
+  /** Why this is not live yet. Delete the line to publish. */
+  hold?: string;
 };
 
-export type DraftStory = {
-  slug: string;
-  draft: true;
-  kind: 'video' | 'photo';
-};
-
-const ALL: ReadonlyArray<Story | DraftStory> = [
+const ALL: ReadonlyArray<Story> = [
   {
     slug: 'tejas-mutha',
     name: 'Dr. Tejas Mutha',
@@ -60,6 +57,7 @@ const ALL: ReadonlyArray<Story | DraftStory> = [
     experience: '10 years in practice',
     photo: '/reviews/tejas-mutha.jpg',
     video: {
+      youtubeId: '',
       src: '/reviews/tejas-mutha.mp4',
       captions: '/reviews/tejas-mutha.en.vtt',
       length: '0:26',
@@ -84,6 +82,7 @@ const ALL: ReadonlyArray<Story | DraftStory> = [
     experience: '10 years in practice',
     photo: '/reviews/vishal.jpg',
     video: {
+      youtubeId: '',
       src: '/reviews/vishal.mp4',
       captions: '/reviews/vishal.en.vtt',
       length: '1:00',
@@ -100,15 +99,61 @@ const ALL: ReadonlyArray<Story | DraftStory> = [
     ],
     source: 'His video in Hindi, received 21 September 2026',
   },
-  { slug: 'story-3', draft: true, kind: 'video' },
-  { slug: 'story-4', draft: true, kind: 'photo' },
-  { slug: 'story-5', draft: true, kind: 'photo' },
+  {
+    slug: 'ankita-vanmali',
+    name: 'Dr. Ankita Vanmali',
+    clinic: "Dr. Ankita's Smile and Shine Clinic",
+    place: 'Mira Road, Maharashtra',
+    photo: '/reviews/ankita-vanmali.jpg',
+    video: {
+      youtubeId: '',
+      src: '/reviews/ankita-vanmali.mp4',
+      captions: '/reviews/ankita-vanmali.en.vtt',
+      length: '0:40',
+      isoLength: 'PT40S',
+      added: '2026-12-20',
+    },
+    headline: 'Lab work, bills, X-rays and reminders, all in one app.',
+    quote: 'Your bills and everything is generated within 5 to 10 minutes, and everything is in one place.',
+    paragraphs: [
+      'Dr. Ankita chose MolarPlus because it had everything in it. Documents, lab work and revenue sit together, and her radiographs are uploaded to the same place.',
+      'Her patients get their reminders from it too. She says she always recommends it to her colleagues.',
+    ],
+    source: 'Her video, recorded 3 December 2026',
+  },
+  {
+    slug: 'thakur-dental-clinic',
+    name: 'Dr. Neil Thakur',
+    clinic: 'Thakur Dental Clinic',
+    place: 'Santacruz West, Mumbai',
+    photo: '',
+    headline: 'Their own letterhead, on every bill and prescription.',
+    paragraphs: [
+      'Dr. Neil, Dr. Genevieve and Dr. Simran Thakur practise together in Santacruz West. The clinic already had a letterhead designed for it, so we built that design into MolarPlus. Their invoices, prescriptions and consent forms now print on it.',
+      'They also told us when the items on a bill were not printing in the order they were added. We fixed it, and every clinic on MolarPlus got the same fix.',
+    ],
+    source:
+      'Our own work for the clinic: letterhead live 20 October 2026, bill item order fixed 4 December 2026',
+    hold: 'Needs a photo from the clinic, and their OK to be named',
+  },
+  {
+    slug: 'st-thomas-dental-center',
+    name: 'Dr. Edgar S. Pelayo and Dr. Nalleley L. Acosta',
+    clinic: 'St. Thomas Dental Center',
+    place: 'Los Algodones, Mexico',
+    photo: '/reviews/st-thomas.jpg',
+    headline: 'A border town clinic in Mexico, with patients from three countries.',
+    paragraphs: [
+      'St. Thomas Dental Center looks after patients from Mexico, the United States and Canada, in Spanish and in English. The clinic runs on MolarPlus, including its consent forms.',
+      'When a line was hidden on a consent form they printed from an Android phone, they told us. We changed how consent forms print, and every clinic on MolarPlus got the fix.',
+    ],
+    source:
+      'Clinic details and photo from sttdentalmexico.com; consent form printing fixed 27 November 2026',
+    hold: 'Needs the clinic’s OK for the photo and to be named',
+  },
 ];
 
-export const STORIES: ReadonlyArray<Story> = ALL.filter((s): s is Story => !s.draft);
+const isDev = process.env.NODE_ENV !== 'production';
 
-/** Empty slots, for the local preview only. */
-export const DRAFT_STORIES: ReadonlyArray<DraftStory> =
-  process.env.NODE_ENV === 'production'
-    ? []
-    : ALL.filter((s): s is DraftStory => s.draft === true);
+/** What the page shows. Held stories appear in local preview only. */
+export const STORIES: ReadonlyArray<Story> = ALL.filter((s) => isDev || !s.hold);
