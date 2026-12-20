@@ -73,31 +73,19 @@ const ALL: ReadonlyArray<Story> = [
     source: 'His video, received 20 September 2026',
   },
   {
-    // The edited video is captioned "Dr. Vishal Roa", but he says a different
-    // surname himself. First name only until he confirms the spelling.
-    slug: 'vishal',
-    name: 'Dr. Vishal',
-    clinic: 'Vinayak Dental Care',
-    place: 'Baloda, Chhattisgarh',
-    experience: '10 years in practice',
-    photo: '/reviews/vishal.jpg',
-    video: {
-      youtubeId: '',
-      src: '/reviews/vishal.mp4',
-      captions: '/reviews/vishal.en.vtt',
-      length: '1:00',
-      isoLength: 'PT1M',
-      language: 'Hindi',
-      added: '2026-12-20',
-    },
-    headline: 'After trying plenty of software, this is the one his staff use too.',
-    quote: 'I use it, and my staff use it too. Neither of us has any issue with it.',
-    quoteTranslatedFrom: 'Hindi',
+    slug: 'st-thomas-dental-center',
+    name: 'Dr. Edgar S. Pelayo and Dr. Nalleley L. Acosta',
+    clinic: 'St. Thomas Dental Center',
+    place: 'Los Algodones, Mexico',
+    photo: '/reviews/st-thomas.jpg',
+    headline: 'A border town clinic in Mexico, with patients from three countries.',
     paragraphs: [
-      'Dr. Vishal has been in practice for ten years and has used quite a lot of software along the way. He rates MolarPlus above the rest, and his first reason is that it is user friendly for him and for his team.',
-      'The second is the support. When something comes up, he says, it is resolved within 24 hours. He now recommends MolarPlus to others.',
+      'St. Thomas Dental Center looks after patients from Mexico, the United States and Canada, in Spanish and in English. The clinic runs on MolarPlus, including its consent forms.',
+      'When a line was hidden on a consent form they printed from an Android phone, they told us. We changed how consent forms print, and every clinic on MolarPlus got the fix.',
     ],
-    source: 'His video in Hindi, received 21 September 2026',
+    source:
+      'Clinic details and photo from sttdentalmexico.com; consent form printing fixed 27 November 2026',
+    hold: 'Needs the clinic’s OK for the photo and to be named',
   },
   {
     slug: 'ankita-vanmali',
@@ -137,19 +125,31 @@ const ALL: ReadonlyArray<Story> = [
     hold: 'Needs a photo from the clinic, and their OK to be named',
   },
   {
-    slug: 'st-thomas-dental-center',
-    name: 'Dr. Edgar S. Pelayo and Dr. Nalleley L. Acosta',
-    clinic: 'St. Thomas Dental Center',
-    place: 'Los Algodones, Mexico',
-    photo: '/reviews/st-thomas.jpg',
-    headline: 'A border town clinic in Mexico, with patients from three countries.',
+    // The edited video is captioned "Dr. Vishal Roa", but he says a different
+    // surname himself. First name only until he confirms the spelling.
+    slug: 'vishal',
+    name: 'Dr. Vishal',
+    clinic: 'Vinayak Dental Care',
+    place: 'Baloda, Chhattisgarh',
+    experience: '10 years in practice',
+    photo: '/reviews/vishal.jpg',
+    video: {
+      youtubeId: '',
+      src: '/reviews/vishal.mp4',
+      captions: '/reviews/vishal.en.vtt',
+      length: '1:00',
+      isoLength: 'PT1M',
+      language: 'Hindi',
+      added: '2026-12-20',
+    },
+    headline: 'After trying plenty of software, this is the one his staff use too.',
+    quote: 'I use it, and my staff use it too. Neither of us has any issue with it.',
+    quoteTranslatedFrom: 'Hindi',
     paragraphs: [
-      'St. Thomas Dental Center looks after patients from Mexico, the United States and Canada, in Spanish and in English. The clinic runs on MolarPlus, including its consent forms.',
-      'When a line was hidden on a consent form they printed from an Android phone, they told us. We changed how consent forms print, and every clinic on MolarPlus got the fix.',
+      'Dr. Vishal has been in practice for ten years and has used quite a lot of software along the way. He rates MolarPlus above the rest, and his first reason is that it is user friendly for him and for his team.',
+      'The second is the support. When something comes up, he says, it is resolved within 24 hours. He now recommends MolarPlus to others.',
     ],
-    source:
-      'Clinic details and photo from sttdentalmexico.com; consent form printing fixed 27 November 2026',
-    hold: 'Needs the clinic’s OK for the photo and to be named',
+    source: 'His video in Hindi, received 21 September 2026',
   },
 ];
 
