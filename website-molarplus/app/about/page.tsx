@@ -138,7 +138,7 @@ export default function AboutPage() {
       {/* ── Stats ── */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-gray-200 rounded-2xl overflow-hidden border border-gray-200">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-200 rounded-2xl overflow-hidden border border-gray-200">
             {COMPANY_STATS.map((stat) => (
               <div key={stat.label} className="bg-white p-8 lg:p-10 text-center md:text-left">
                 <div className="text-4xl md:text-5xl font-extrabold text-[#1a1c4b] tracking-tight">

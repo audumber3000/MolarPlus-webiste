@@ -19,10 +19,11 @@ export type Stat = {
 };
 
 export const COMPANY_STATS: ReadonlyArray<Stat> = [
-  { value: '500+', label: 'Clinics running on MolarPlus' },
-  { value: '35,000+', label: 'Patients managed' },
+  { value: '1,200+', label: 'Clinics on MolarPlus' },
+  { value: '50,000+', label: 'Patients managed', longLabel: 'Patients’ records managed' },
+  { value: '8', label: 'Countries' },
   {
-    value: '82+',
+    value: '125',
     label: 'Cities served',
     longLabel: 'Cities, from metros to small towns',
   },
