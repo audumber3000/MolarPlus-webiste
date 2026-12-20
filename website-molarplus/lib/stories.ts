@@ -35,8 +35,10 @@ export type Story = {
   clinic: string;
   place: string;
   experience?: string;
-  /** Portrait photo. Doubles as the video's still. Empty shows a slot in dev. */
+  /** Portrait photo. Doubles as the video's still. */
   photo: string;
+  /** Photos of the clinic itself, shown stacked and uncropped in place of `photo`. */
+  clinicPhotos?: ReadonlyArray<{ src: string; alt: string; width: number; height: number }>;
   video?: StoryVideo;
   headline: string;
   quote?: string;
@@ -113,15 +115,29 @@ const ALL: ReadonlyArray<Story> = [
     name: 'Dr. Neil Thakur',
     clinic: 'Thakur Dental Clinic',
     place: 'Santacruz West, Mumbai',
-    photo: '',
+    photo: '/reviews/thakur-treatment-room.jpg',
+    clinicPhotos: [
+      {
+        src: '/reviews/thakur-treatment-room.jpg',
+        alt: 'A treatment room at Thakur Dental Clinic, with a green dental chair',
+        width: 960,
+        height: 720,
+      },
+      {
+        src: '/reviews/thakur-reception.jpg',
+        alt: 'The reception at Thakur Dental Clinic, decorated with red balloons',
+        width: 1080,
+        height: 1076,
+      },
+    ],
     headline: 'Their own letterhead, on every bill and prescription.',
     paragraphs: [
       'Dr. Neil, Dr. Genevieve and Dr. Simran Thakur practise together in Santacruz West. The clinic already had a letterhead designed for it, so we built that design into MolarPlus. Their invoices, prescriptions and consent forms now print on it.',
       'They also told us when the items on a bill were not printing in the order they were added. We fixed it, and every clinic on MolarPlus got the same fix.',
     ],
     source:
-      'Our own work for the clinic: letterhead live 20 October 2026, bill item order fixed 4 December 2026',
-    hold: 'Needs a photo from the clinic, and their OK to be named',
+      'Our own work for the clinic: letterhead live 20 October 2026, bill item order fixed 4 December 2026. Photos from the clinic’s Justdial listing',
+    hold: 'Needs the clinic’s OK for the photos and to be named',
   },
   {
     // The edited video is captioned "Dr. Vishal Roa", but he says a different

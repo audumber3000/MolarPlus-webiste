@@ -29,7 +29,22 @@ export default function ClinicStory({ story, flip }: { story: Story; flip: boole
             name={story.name}
             slug={story.slug}
           />
-        ) : story.photo ? (
+        ) : story.clinicPhotos ? (
+          <div className="space-y-3">
+            {story.clinicPhotos.map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={p.src}
+                src={p.src}
+                alt={p.alt}
+                width={p.width}
+                height={p.height}
+                loading="lazy"
+                className="h-auto w-full rounded-2xl"
+              />
+            ))}
+          </div>
+        ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={story.photo}
@@ -37,11 +52,6 @@ export default function ClinicStory({ story, flip }: { story: Story; flip: boole
             loading="lazy"
             className="aspect-[4/5] w-full rounded-2xl object-cover"
           />
-        ) : (
-          // Held stories only, so this never reaches the built site.
-          <div className="flex aspect-[4/5] w-full items-center justify-center rounded-2xl border-2 border-dashed border-gray-300 text-sm text-gray-500">
-            Photo goes here
-          </div>
         )}
       </div>
 
