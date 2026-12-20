@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'What is the difference between Plus, Pro and Growth?',
-    a: 'They map to how big the practice is, not to how much of the product you get — every clinical feature is in all three. Plus covers one clinic with up to 5 staff logins, 500 new patients and 500 appointments a month and 100 GB of storage, and sends WhatsApp and email reminders from a verified MolarPlus sender. Pro raises that to 5 branches, 10 staff logins, 1,000 patients and 1,000 appointments a month and 150 GB, and adds messaging from your own WhatsApp number, per-person permissions across all 13 modules, the unified email and WhatsApp inbox, local competitor tracking, your own clinic website, unlimited report history with bulk export and priority support. Growth removes the ceilings entirely — unlimited branches, staff, patients, appointments and storage — and adds cross-branch consolidated reporting plus assisted migration with a named contact.',
+    a: 'They map to how big the practice is, not to how much of the product you get — every clinical feature is in all three. Plus covers one clinic with up to 5 staff logins, 1,000 new patients and 1,000 appointments a month and 100 GB of storage, and sends WhatsApp and email reminders from a verified MolarPlus sender. Pro raises that to 5 branches, 10 staff logins, 2,000 patients and 2,000 appointments a month and 150 GB, and adds messaging from your own WhatsApp number, per-person permissions across all 13 modules, the unified email and WhatsApp inbox, local competitor tracking, your own clinic website, unlimited report history with bulk export and priority support. Growth removes the ceilings entirely — unlimited branches, staff, patients, appointments and storage — and adds cross-branch consolidated reporting plus assisted migration with a named contact.',
   },
   {
     q: 'How much does each plan cost?',
@@ -84,7 +84,7 @@ const pricingJsonLd = {
   '@type': 'Product',
   name: 'MolarPlus Dental Clinic Management Software',
   description:
-    'Dental practice management software. Plus (₹399 + GST/mo, $4/mo) covers one clinic with 5 staff, 500 patients a month and 100 GB storage. Pro (₹999 + GST/mo, $8/mo) raises it to 5 branches, 10 staff, 1,000 patients a month and 150 GB, and adds your own WhatsApp number, granular permissions and the unified inbox. Growth (₹1,500 + GST/mo, $12/mo) removes every ceiling and adds cross-branch reporting. Pay monthly or yearly at the same price.',
+    'Dental practice management software. Plus (₹399 + GST/mo, $4/mo) covers one clinic with 5 staff, 1,000 patients a month and 100 GB storage. Pro (₹999 + GST/mo, $8/mo) raises it to 5 branches, 10 staff, 2,000 patients a month and 150 GB, and adds your own WhatsApp number, granular permissions and the unified inbox. Growth (₹1,500 + GST/mo, $12/mo) removes every ceiling and adds cross-branch reporting. Pay monthly or yearly at the same price.',
   brand: { '@type': 'Brand', name: 'MolarPlus' },
   offers: [
     {
@@ -94,7 +94,7 @@ const pricingJsonLd = {
       priceCurrency: 'INR',
       priceValidUntil: '2027-12-31',
       description:
-        'India: ₹399 + GST/month, or ₹4,788 + GST/year. The complete product for one clinic: 5 staff logins, 500 patients and 500 appointments a month, 100 GB storage.',
+        'India: ₹399 + GST/month, or ₹4,788 + GST/year. The complete product for one clinic: 5 staff logins, 1,000 patients and 1,000 appointments a month, 100 GB storage.',
     },
     {
       '@type': 'Offer',
@@ -103,7 +103,7 @@ const pricingJsonLd = {
       priceCurrency: 'INR',
       priceValidUntil: '2027-12-31',
       description:
-        'India: ₹999 + GST/month, or ₹11,988 + GST/year. Adds up to 5 branches, 10 staff logins, 1,000 patients and appointments a month, 150 GB storage, your own WhatsApp number, granular permissions, unified inbox and priority support.',
+        'India: ₹999 + GST/month, or ₹11,988 + GST/year. Adds up to 5 branches, 10 staff logins, 2,000 patients and appointments a month, 150 GB storage, your own WhatsApp number, granular permissions, unified inbox and priority support.',
     },
     {
       '@type': 'Offer',

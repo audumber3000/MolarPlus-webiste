@@ -12,7 +12,7 @@ export type CountryCode = 'IN' | 'OTHER';
 // verified sender, which is what keeps this tier cheap — a clinic's own
 // WhatsApp number is a per-account setup, and it starts at Pro.
 const PLUS_FEATURES = [
-  'One clinic — 500 patients & 500 appointments a month',
+  'One clinic — 1,000 patients & 1,000 appointments a month',
   'Dental charting, treatment plans & prescriptions',
   'Billing, invoices, payments, expenses & inventory',
   'WhatsApp & email reminders from a verified MolarPlus sender*',
@@ -29,7 +29,7 @@ const PLUS_FEATURES = [
 const PRO_FEATURES = [
   'Up to 5 clinic branches',
   'Up to 10 staff logins',
-  '1,000 patients & 1,000 appointments a month',
+  '2,000 patients & 2,000 appointments a month',
   '150 GB document & X-ray storage',
   'WhatsApp sent from your own number',
   'Google Calendar linking, synced both ways',
