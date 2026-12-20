@@ -40,7 +40,7 @@ export const MKT_EVENTS = {
   playStoreClicked: 'mkt_play_store_clicked',
   /** Desktop (Windows / Mac) download badge clicked. props: { platform } */
   desktopDownloadClicked: 'mkt_desktop_download_clicked',
-  /** A marketing video was played. */
+  /** A marketing video was played. props: { video } */
   videoPlayed: 'mkt_video_played',
   /** An FAQ item was expanded. props: { question } */
   faqExpanded: 'mkt_faq_expanded',
@@ -79,6 +79,7 @@ export type CtaLocation =
   | 'features'
   | 'platform'
   | 'about'
+  | 'reviews'
   | 'lab_hero'
   | 'lab_final'
   | 'blog_post';

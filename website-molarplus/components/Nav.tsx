@@ -158,11 +158,11 @@ export default function Nav() {
                 <Link href="/features" className={navLinkClass}>
                   Features
                 </Link>
+                <Link href="/reviews" className={navLinkClass}>
+                  Reviews
+                </Link>
                 <Link href="/pricing" className={navLinkClass}>
                   Pricing
-                </Link>
-                <Link href="/platform" className={navLinkClass}>
-                  Platform
                 </Link>
               </>
             )}
@@ -284,18 +284,18 @@ export default function Nav() {
                   Features
                 </Link>
                 <Link
+                  href="/reviews"
+                  className="block py-3 text-gray-700 font-medium"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Reviews
+                </Link>
+                <Link
                   href="/pricing"
                   className="block py-3 text-gray-700 font-medium"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Pricing
-                </Link>
-                <Link
-                  href="/platform"
-                  className="block py-3 text-gray-700 font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Platform
                 </Link>
                 <Link
                   href="/find-dentist"

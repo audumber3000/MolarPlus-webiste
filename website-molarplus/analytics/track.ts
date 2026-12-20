@@ -84,6 +84,11 @@ export function trackDesktopDownload(platform: 'windows' | 'mac'): void {
   track(MKT_EVENTS.desktopDownloadClicked, { platform });
 }
 
+/** A clinic's video on /reviews was started. `video` is the story slug. */
+export function trackVideoPlayed(video: string): void {
+  track(MKT_EVENTS.videoPlayed, { video });
+}
+
 export function trackFaqExpanded(question: string): void {
   track(MKT_EVENTS.faqExpanded, { question });
 }
